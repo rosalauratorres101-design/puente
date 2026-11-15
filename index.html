@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Puente">
+<title>Puente · Spanish & English for adults</title>
+<style>
+:root{--bg:#f6f4ef;--ink:#1f2933;--soft:#6b7280;--card:#fff;--pri:#2f6f5e;--pri2:#e7f2ee;--acc:#d97706;--ok:#16a34a;--bad:#dc2626;--line:#e5e1d8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none}
+#app{max-width:860px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:10px}
+.logo{font-weight:800;font-size:24px;color:var(--pri);letter-spacing:.5px}
+.logo small{display:block;font-size:12px;font-weight:500;color:var(--soft);letter-spacing:0}
+main{flex:1;padding:0 16px 96px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10}
+nav .in{display:flex;max-width:860px;width:100%}
+nav button{flex:1;background:none;padding:8px 2px 10px;font-size:12px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button b{font-size:22px}
+nav button.on{color:var(--pri);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+h1{font-size:26px;margin:8px 0}h2{font-size:21px;margin:6px 0 10px}h3{font-size:17px;margin:4px 0 8px}
+.sub{color:var(--soft);font-size:15px;margin:4px 0}
+.btn{background:var(--pri);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600}
+.btn.ghost{background:var(--pri2);color:var(--pri)}
+.btn.small{padding:7px 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}
+.tile .e{font-size:30px}.tile .t{font-weight:700;margin-top:4px}.tile .d{font-size:13px;color:var(--soft)}
+.tile.sel{border-color:var(--pri);background:var(--pri2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.chip.sel{background:var(--pri);color:#fff;border-color:var(--pri)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;border-radius:999px;padding:3px 9px;font-weight:600}
+.badge.dev{background:#dcfce7;color:#166534}.badge.cloud{background:#dbeafe;color:#1e40af}.badge.off{background:#f3f4f6;color:#4b5563}
+.status{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chat{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.msg{max-width:85%;padding:10px 13px;border-radius:14px;line-height:1.4}
+.msg.ai{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.msg.me{background:var(--pri);color:#fff;align-self:flex-end}
+.msg .meta{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.tip{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;font-size:15px;align-self:flex-start;max-width:90%}
+.tip b{color:#9a3412}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.compose{position:sticky;bottom:70px;background:var(--bg);padding:8px 0;display:flex;gap:8px}
+.compose input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff}
+textarea{width:100%;min-height:120px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;resize:vertical}
+.icon{background:var(--pri2);color:var(--pri);width:44px;height:44px;border-radius:12px;font-size:20px;display:inline-flex;align-items:center;justify-content:center}
+.icon.rec{background:var(--bad);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.err{border-left:4px solid var(--bad);padding:6px 10px;margin:6px 0;background:#fef2f2;border-radius:8px}
+.good{border-left:4px solid var(--ok);padding:8px 10px;background:#f0fdf4;border-radius:8px}
+.word{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 0}
+.word:last-child{border-bottom:none}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0}
+.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.no{background:#fee2e2;border-color:var(--bad)}
+.stars{color:var(--acc);font-size:20px}
+.notice{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px;font-size:15px}
+.spinner{display:inline-block;width:16px;height:16px;border:3px solid var(--pri2);border-top-color:var(--pri);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:6px 4px;border-bottom:1px solid var(--line)}
+.bar{height:10px;background:#eee;border-radius:6px;overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.hide{display:none!important}
+label.opt{cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ================= CONFIGURATION =================
+   Paste your Firebase web app config here (Firebase console › Project settings › Your apps).
+   App Check: either a reCAPTCHA Enterprise site key, or a registered debug token (accepted by the contest). */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAN7QaxB9lZSAZGyzYHAn0ud7vdlAo_p0g",
+  authDomain: "puente-770b2.firebaseapp.com",
+  projectId: "puente-770b2",
+  storageBucket: "puente-770b2.firebasestorage.app",
+  messagingSenderId: "992032874129",
+  appId: "1:992032874129:web:19e2232a91d87137a5e930"
+};
+const RECAPTCHA_ENTERPRISE_SITE_KEY = "6LfDoyAuAAAAAAbN9rfMjCl2by7wXu2wHq2L6Oqz";
+const RECAPTCHA_V3_SITE_KEY = ""; // reCAPTCHA Classic is deprecated in Firebase; using Fraud Defense (reCAPTCHA Enterprise)
+const APPCHECK_DEBUG_TOKEN = "";
+const CLOUD_MODEL = "gemini-3.5-flash-lite";
+</script>
+<script>(()=>{var _t=()=>{};var wt=function(t){let e=[],n=0;for(let s=0;s<t.length;s++){let i=t.charCodeAt(s);i<128?e[n++]=i:i<2048?(e[n++]=i>>6|192,e[n++]=i&63|128):(i&64512)===55296&&s+1<t.length&&(t.charCodeAt(s+1)&64512)===56320?(i=65536+((i&1023)<<10)+(t.charCodeAt(++s)&1023),e[n++]=i>>18|240,e[n++]=i>>12&63|128,e[n++]=i>>6&63|128,e[n++]=i&63|128):(e[n++]=i>>12|224,e[n++]=i>>6&63|128,e[n++]=i&63|128)}return e},On=function(t){let e=[],n=0,s=0;for(;n<t.length;){let i=t[n++];if(i<128)e[s++]=String.fromCharCode(i);else if(i>191&&i<224){let r=t[n++];e[s++]=String.fromCharCode((i&31)<<6|r&63)}else if(i>239&&i<365){let r=t[n++],o=t[n++],a=t[n++],c=((i&7)<<18|(r&63)<<12|(o&63)<<6|a&63)-65536;e[s++]=String.fromCharCode(55296+(c>>10)),e[s++]=String.fromCharCode(56320+(c&1023))}else{let r=t[n++],o=t[n++];e[s++]=String.fromCharCode((i&15)<<12|(r&63)<<6|o&63)}}return e.join("")},Q={byteToCharMap_:null,charToByteMap_:null,byteToCharMapWebSafe_:null,charToByteMapWebSafe_:null,ENCODED_VALS_BASE:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",get ENCODED_VALS(){return this.ENCODED_VALS_BASE+"+/="},get ENCODED_VALS_WEBSAFE(){return this.ENCODED_VALS_BASE+"-_."},HAS_NATIVE_SUPPORT:typeof atob=="function",encodeByteArray(t,e){if(!Array.isArray(t))throw Error("encodeByteArray takes an array as a parameter");this.init_();let n=e?this.byteToCharMapWebSafe_:this.byteToCharMap_,s=[];for(let i=0;i<t.length;i+=3){let r=t[i],o=i+1<t.length,a=o?t[i+1]:0,c=i+2<t.length,l=c?t[i+2]:0,f=r>>2,h=(r&3)<<4|a>>4,m=(a&15)<<2|l>>6,J=l&63;c||(J=64,o||(m=64)),s.push(n[f],n[h],n[m],n[J])}return s.join("")},encodeString(t,e){return this.HAS_NATIVE_SUPPORT&&!e?btoa(t):this.encodeByteArray(wt(t),e)},decodeString(t,e){return this.HAS_NATIVE_SUPPORT&&!e?atob(t):On(this.decodeStringToByteArray(t,e))},decodeStringToByteArray(t,e){this.init_();let n=e?this.charToByteMapWebSafe_:this.charToByteMap_,s=[];for(let i=0;i<t.length;){let r=n[t.charAt(i++)],a=i<t.length?n[t.charAt(i)]:0;++i;let l=i<t.length?n[t.charAt(i)]:64;++i;let h=i<t.length?n[t.charAt(i)]:64;if(++i,r==null||a==null||l==null||h==null)throw new we;let m=r<<2|a>>4;if(s.push(m),l!==64){let J=a<<4&240|l>>2;if(s.push(J),h!==64){let Rn=l<<6&192|h;s.push(Rn)}}}return s},init_(){if(!this.byteToCharMap_){this.byteToCharMap_={},this.charToByteMap_={},this.byteToCharMapWebSafe_={},this.charToByteMapWebSafe_={};for(let t=0;t<this.ENCODED_VALS.length;t++)this.byteToCharMap_[t]=this.ENCODED_VALS.charAt(t),this.charToByteMap_[this.byteToCharMap_[t]]=t,this.byteToCharMapWebSafe_[t]=this.ENCODED_VALS_WEBSAFE.charAt(t),this.charToByteMapWebSafe_[this.byteToCharMapWebSafe_[t]]=t,t>=this.ENCODED_VALS_BASE.length&&(this.charToByteMap_[this.ENCODED_VALS_WEBSAFE.charAt(t)]=t,this.charToByteMapWebSafe_[this.ENCODED_VALS.charAt(t)]=t)}}},we=class extends Error{constructor(){super(...arguments),this.name="DecodeBase64StringError"}},In=function(t){let e=wt(t);return Q.encodeByteArray(e,!0)},Se=function(t){return In(t).replace(/\./g,"")},X=function(t){try{return Q.decodeString(t,!0)}catch(e){console.error("base64Decode failed: ",e)}return null};function L(t){return St(void 0,t)}function St(t,e){if(!(e instanceof Object))return e;switch(e.constructor){case Date:let n=e;return new Date(n.getTime());case Object:t===void 0&&(t={});break;case Array:t=[];break;default:return e}for(let n in e)!e.hasOwnProperty(n)||!Dn(n)||(t[n]=St(t[n],e[n]));return t}function Dn(t){return t!=="__proto__"}function j(){if(typeof self<"u")return self;if(typeof window<"u")return window;if(typeof global<"u")return global;throw new Error("Unable to locate global object.")}var vn=()=>j().__FIREBASE_DEFAULTS__,kn=()=>{if(typeof process>"u"||typeof process.env>"u")return;let t=process.env.__FIREBASE_DEFAULTS__;if(t)return JSON.parse(t)},Nn=()=>{if(typeof document>"u")return;let t;try{t=document.cookie.match(/__FIREBASE_DEFAULTS__=([^;]+)/)}catch{return}let e=t&&X(t[1]);return e&&JSON.parse(e)},Ln=()=>{try{return _t()||vn()||kn()||Nn()}catch(t){console.info(`Unable to get __FIREBASE_DEFAULTS__ due to: ${t}`);return}};var Ae=()=>Ln()?.config;var S=class{constructor(){this.reject=()=>{},this.resolve=()=>{},this.promise=new Promise((e,n)=>{this.resolve=e,this.reject=n})}wrapCallback(e){return(n,s)=>{n?this.reject(n):this.resolve(s),typeof e=="function"&&(this.promise.catch(()=>{}),e.length===1?e(n):e(n,s))}}};function z(){try{return typeof indexedDB=="object"}catch{return!1}}function At(){return new Promise((t,e)=>{try{let n=!0,s="validate-browser-context-for-indexeddb-analytics-module",i=self.indexedDB.open(s);i.onsuccess=()=>{i.result.close(),n||self.indexedDB.deleteDatabase(s),t(!0)},i.onupgradeneeded=()=>{n=!1},i.onerror=()=>{e(i.error?.message||"")}}catch(n){e(n)}})}var Pn="FirebaseError",I=class t extends Error{constructor(e,n,s){super(n),this.code=e,this.customData=s,this.name=Pn,Object.setPrototypeOf(this,t.prototype),Error.captureStackTrace&&Error.captureStackTrace(this,U.prototype.create)}},U=class{constructor(e,n,s){this.service=e,this.serviceName=n,this.errors=s}create(e,...n){let s=n[0]||{},i=`${this.service}/${e}`,r=this.errors[e],o=r?Mn(r,s):"Error",a=`${this.serviceName}: ${o} (${i}).`;return new I(i,a,s)}};function Mn(t,e){try{let n=0,s="";for(;n<t.length;){let i=t.indexOf("{$",n);if(i===-1){s+=t.substring(n);break}let r=t.indexOf("}",i+2);if(r===-1){s+=t.substring(n);break}let o=t.substring(i+2,r),a=e[o];s+=t.substring(n,i)+(a!=null?String(a):`<${o}?>`),n=r+1}return s}catch{return t}}function bt(t){return JSON.parse(t)}var xn=function(t){let e={},n={},s={},i="";try{let r=t.split(".");e=bt(X(r[0])||""),n=bt(X(r[1])||""),i=r[2],s=n.d||{},delete n.d}catch{}return{header:e,claims:n,data:s,signature:i}};var Tt=function(t){let e=xn(t).claims;return typeof e=="object"&&e.hasOwnProperty("iat")?e.iat:null};function Z(t,e){if(t===e)return!0;let n=Object.keys(t),s=Object.keys(e);for(let i of n){if(!s.includes(i))return!1;let r=t[i],o=e[i];if(yt(r)&&yt(o)){if(!Z(r,o))return!1}else if(r!==o)return!1}for(let i of s)if(!n.includes(i))return!1;return!0}function yt(t){return t!==null&&typeof t=="object"}var Un=1e3,Fn=2,$n=14400*1e3,Bn=.5;function Ct(t,e=Un,n=Fn){let s=e*Math.pow(n,t),i=Math.round(Bn*s*(Math.random()-.5)*2);return Math.min($n,s+i)}function ee(t){return t&&t._delegate?t._delegate:t}var w=class{constructor(e,n,s){this.name=e,this.instanceFactory=n,this.type=s,this.multipleInstances=!1,this.serviceProps={},this.instantiationMode="LAZY",this.onInstanceCreated=null}setInstantiationMode(e){return this.instantiationMode=e,this}setMultipleInstances(e){return this.multipleInstances=e,this}setServiceProps(e){return this.serviceProps=e,this}setInstanceCreatedCallback(e){return this.onInstanceCreated=e,this}};var F="[DEFAULT]";var Te=class{constructor(e,n){this.name=e,this.container=n,this.component=null,this.instances=new Map,this.instancesDeferred=new Map,this.instancesOptions=new Map,this.onInitCallbacks=new Map}get(e){let n=this.normalizeInstanceIdentifier(e);if(!this.instancesDeferred.has(n)){let s=new S;if(this.instancesDeferred.set(n,s),this.isInitialized(n)||this.shouldAutoInitialize())try{let i=this.getOrInitializeService({instanceIdentifier:n});i&&s.resolve(i)}catch{}}return this.instancesDeferred.get(n).promise}getImmediate(e){let n=this.normalizeInstanceIdentifier(e?.identifier),s=e?.optional??!1;if(this.isInitialized(n)||this.shouldAutoInitialize())try{return this.getOrInitializeService({instanceIdentifier:n})}catch(i){if(s)return null;throw i}else{if(s)return null;throw Error(`Service ${this.name} is not available`)}}getComponent(){return this.component}setComponent(e){if(e.name!==this.name)throw Error(`Mismatching Component ${e.name} for Provider ${this.name}.`);if(this.component)throw Error(`Component for ${this.name} has already been provided`);if(this.component=e,!!this.shouldAutoInitialize()){if(Gn(e))try{this.getOrInitializeService({instanceIdentifier:F})}catch{}for(let[n,s]of this.instancesDeferred.entries()){let i=this.normalizeInstanceIdentifier(n);try{let r=this.getOrInitializeService({instanceIdentifier:i});s.resolve(r)}catch{}}}}clearInstance(e=F){this.instancesDeferred.delete(e),this.instancesOptions.delete(e),this.instances.delete(e)}async delete(){let e=Array.from(this.instances.values());await Promise.all([...e.filter(n=>"INTERNAL"in n).map(n=>n.INTERNAL.delete()),...e.filter(n=>"_delete"in n).map(n=>n._delete())])}isComponentSet(){return this.component!=null}isInitialized(e=F){return this.instances.has(e)}getOptions(e=F){return this.instancesOptions.get(e)||{}}initialize(e={}){let{options:n={}}=e,s=this.normalizeInstanceIdentifier(e.instanceIdentifier);if(this.isInitialized(s))throw Error(`${this.name}(${s}) has already been initialized`);if(!this.isComponentSet())throw Error(`Component ${this.name} has not been registered yet`);let i=this.getOrInitializeService({instanceIdentifier:s,options:n});for(let[r,o]of this.instancesDeferred.entries()){let a=this.normalizeInstanceIdentifier(r);s===a&&o.resolve(i)}return i}onInit(e,n){let s=this.normalizeInstanceIdentifier(n),i=this.onInitCallbacks.get(s)??new Set;i.add(e),this.onInitCallbacks.set(s,i);let r=this.instances.get(s);return r&&e(r,s),()=>{i.delete(e)}}invokeOnInitCallbacks(e,n){let s=this.onInitCallbacks.get(n);if(s)for(let i of s)try{i(e,n)}catch{}}getOrInitializeService({instanceIdentifier:e,options:n={}}){let s=this.instances.get(e);if(!s&&this.component&&(s=this.component.instanceFactory(this.container,{instanceIdentifier:Hn(e),options:n}),this.instances.set(e,s),this.instancesOptions.set(e,n),this.invokeOnInitCallbacks(s,e),this.component.onInstanceCreated))try{this.component.onInstanceCreated(this.container,e,s)}catch{}return s||null}normalizeInstanceIdentifier(e=F){return this.component?this.component.multipleInstances?e:F:e}shouldAutoInitialize(){return!!this.component&&this.component.instantiationMode!=="EXPLICIT"}};function Hn(t){return t===F?void 0:t}function Gn(t){return t.instantiationMode==="EAGER"}var te=class{constructor(e){this.name=e,this.providers=new Map}addComponent(e){let n=this.getProvider(e.name);if(n.isComponentSet())throw new Error(`Component ${e.name} has already been registered with ${this.name}`);n.setComponent(e)}addOrOverwriteComponent(e){this.getProvider(e.name).isComponentSet()&&this.providers.delete(e.name),this.addComponent(e)}getProvider(e){if(this.providers.has(e))return this.providers.get(e);let n=new Te(e,this);return this.providers.set(e,n),n}getProviders(){return Array.from(this.providers.values())}};var Vn=[],p;(function(t){t[t.DEBUG=0]="DEBUG",t[t.VERBOSE=1]="VERBOSE",t[t.INFO=2]="INFO",t[t.WARN=3]="WARN",t[t.ERROR=4]="ERROR",t[t.SILENT=5]="SILENT"})(p||(p={}));var Wn={debug:p.DEBUG,verbose:p.VERBOSE,info:p.INFO,warn:p.WARN,error:p.ERROR,silent:p.SILENT},jn=p.INFO,zn={[p.DEBUG]:"log",[p.VERBOSE]:"log",[p.INFO]:"info",[p.WARN]:"warn",[p.ERROR]:"error"},Kn=(t,e,...n)=>{if(e<t.logLevel)return;let s=new Date().toISOString(),i=zn[e];if(i)console[i](`[${s}]  ${t.name}:`,...n);else throw new Error(`Attempted to log a message with an invalid logType (value: ${e})`)},P=class{constructor(e){this.name=e,this._logLevel=jn,this._logHandler=Kn,this._userLogHandler=null,Vn.push(this)}get logLevel(){return this._logLevel}set logLevel(e){if(!(e in p))throw new TypeError(`Invalid value "${e}" assigned to \`logLevel\``);this._logLevel=e}setLogLevel(e){this._logLevel=typeof e=="string"?Wn[e]:e}get logHandler(){return this._logHandler}set logHandler(e){if(typeof e!="function")throw new TypeError("Value assigned to `logHandler` must be a function");this._logHandler=e}get userLogHandler(){return this._userLogHandler}set userLogHandler(e){this._userLogHandler=e}debug(...e){this._userLogHandler&&this._userLogHandler(this,p.DEBUG,...e),this._logHandler(this,p.DEBUG,...e)}log(...e){this._userLogHandler&&this._userLogHandler(this,p.VERBOSE,...e),this._logHandler(this,p.VERBOSE,...e)}info(...e){this._userLogHandler&&this._userLogHandler(this,p.INFO,...e),this._logHandler(this,p.INFO,...e)}warn(...e){this._userLogHandler&&this._userLogHandler(this,p.WARN,...e),this._logHandler(this,p.WARN,...e)}error(...e){this._userLogHandler&&this._userLogHandler(this,p.ERROR,...e),this._logHandler(this,p.ERROR,...e)}};var Yn=(t,e)=>e.some(n=>t instanceof n),Rt,Ot;function qn(){return Rt||(Rt=[IDBDatabase,IDBObjectStore,IDBIndex,IDBCursor,IDBTransaction])}function Jn(){return Ot||(Ot=[IDBCursor.prototype.advance,IDBCursor.prototype.continue,IDBCursor.prototype.continuePrimaryKey])}var It=new WeakMap,Re=new WeakMap,Dt=new WeakMap,Ce=new WeakMap,Ie=new WeakMap;function Xn(t){let e=new Promise((n,s)=>{let i=()=>{t.removeEventListener("success",r),t.removeEventListener("error",o)},r=()=>{n(T(t.result)),i()},o=()=>{s(t.error),i()};t.addEventListener("success",r),t.addEventListener("error",o)});return e.then(n=>{n instanceof IDBCursor&&It.set(n,t)}).catch(()=>{}),Ie.set(e,t),e}function Qn(t){if(Re.has(t))return;let e=new Promise((n,s)=>{let i=()=>{t.removeEventListener("complete",r),t.removeEventListener("error",o),t.removeEventListener("abort",o)},r=()=>{n(),i()},o=()=>{s(t.error||new DOMException("AbortError","AbortError")),i()};t.addEventListener("complete",r),t.addEventListener("error",o),t.addEventListener("abort",o)});Re.set(t,e)}var Oe={get(t,e,n){if(t instanceof IDBTransaction){if(e==="done")return Re.get(t);if(e==="objectStoreNames")return t.objectStoreNames||Dt.get(t);if(e==="store")return n.objectStoreNames[1]?void 0:n.objectStore(n.objectStoreNames[0])}return T(t[e])},set(t,e,n){return t[e]=n,!0},has(t,e){return t instanceof IDBTransaction&&(e==="done"||e==="store")?!0:e in t}};function vt(t){Oe=t(Oe)}function Zn(t){return t===IDBDatabase.prototype.transaction&&!("objectStoreNames"in IDBTransaction.prototype)?function(e,...n){let s=t.call(ne(this),e,...n);return Dt.set(s,e.sort?e.sort():[e]),T(s)}:Jn().includes(t)?function(...e){return t.apply(ne(this),e),T(It.get(this))}:function(...e){return T(t.apply(ne(this),e))}}function es(t){return typeof t=="function"?Zn(t):(t instanceof IDBTransaction&&Qn(t),Yn(t,qn())?new Proxy(t,Oe):t)}function T(t){if(t instanceof IDBRequest)return Xn(t);if(Ce.has(t))return Ce.get(t);let e=es(t);return e!==t&&(Ce.set(t,e),Ie.set(e,t)),e}var ne=t=>Ie.get(t);function Nt(t,e,{blocked:n,upgrade:s,blocking:i,terminated:r}={}){let o=indexedDB.open(t,e),a=T(o);return s&&o.addEventListener("upgradeneeded",c=>{s(T(o.result),c.oldVersion,c.newVersion,T(o.transaction),c)}),n&&o.addEventListener("blocked",c=>n(c.oldVersion,c.newVersion,c)),a.then(c=>{r&&c.addEventListener("close",()=>r()),i&&c.addEventListener("versionchange",l=>i(l.oldVersion,l.newVersion,l))}).catch(()=>{}),a}var ts=["get","getKey","getAll","getAllKeys","count"],ns=["put","add","delete","clear"],De=new Map;function kt(t,e){if(!(t instanceof IDBDatabase&&!(e in t)&&typeof e=="string"))return;if(De.get(e))return De.get(e);let n=e.replace(/FromIndex$/,""),s=e!==n,i=ns.includes(n);if(!(n in(s?IDBIndex:IDBObjectStore).prototype)||!(i||ts.includes(n)))return;let r=async function(o,...a){let c=this.transaction(o,i?"readwrite":"readonly"),l=c.store;return s&&(l=l.index(a.shift())),(await Promise.all([l[n](...a),i&&c.done]))[0]};return De.set(e,r),r}vt(t=>({...t,get:(e,n,s)=>kt(e,n)||t.get(e,n,s),has:(e,n)=>!!kt(e,n)||t.has(e,n)}));var ke=class{constructor(e){this.container=e}getPlatformInfoString(){return this.container.getProviders().map(n=>{if(ss(n)){let s=n.getImmediate();return`${s.library}/${s.version}`}else return null}).filter(n=>n).join(" ")}};function ss(t){return t.getComponent()?.type==="VERSION"}var Ne="@firebase/app",Lt="0.16.6";var v=new P("@firebase/app"),is="@firebase/app-compat",rs="@firebase/analytics-compat",os="@firebase/analytics",as="@firebase/app-check-compat",cs="@firebase/app-check",ls="@firebase/auth",us="@firebase/auth-compat",ds="@firebase/crashlytics",fs="@firebase/database",hs="@firebase/data-connect",ps="@firebase/database-compat",gs="@firebase/functions",ms="@firebase/functions-compat",Es="@firebase/installations",_s="@firebase/installations-compat",bs="@firebase/messaging",ys="@firebase/messaging-compat",ws="@firebase/performance",Ss="@firebase/performance-compat",As="@firebase/remote-config",Ts="@firebase/remote-config-compat",Cs="@firebase/storage",Rs="@firebase/storage-compat",Os="@firebase/firestore",Is="@firebase/ai",Ds="@firebase/firestore-compat",vs="firebase";var Le="[DEFAULT]",ks={[Ne]:"fire-core",[is]:"fire-core-compat",[os]:"fire-analytics",[rs]:"fire-analytics-compat",[cs]:"fire-app-check",[as]:"fire-app-check-compat",[ls]:"fire-auth",[us]:"fire-auth-compat",[ds]:"fire-cls",[fs]:"fire-rtdb",[hs]:"fire-data-connect",[ps]:"fire-rtdb-compat",[gs]:"fire-fn",[ms]:"fire-fn-compat",[Es]:"fire-iid",[_s]:"fire-iid-compat",[bs]:"fire-fcm",[ys]:"fire-fcm-compat",[ws]:"fire-perf",[Ss]:"fire-perf-compat",[As]:"fire-rc",[Ts]:"fire-rc-compat",[Cs]:"fire-gcs",[Rs]:"fire-gcs-compat",[Os]:"fire-fst",[Ds]:"fire-fst-compat",[Is]:"fire-vertex","fire-js":"fire-js",[vs]:"fire-js-all"};var se=new Map,Ns=new Map,Pe=new Map;function Pt(t,e){try{t.container.addComponent(e)}catch(n){v.debug(`Component ${e.name} failed to register with FirebaseApp ${t.name}`,n)}}function M(t){let e=t.name;if(Pe.has(e))return v.debug(`There were multiple attempts to register component ${e}.`),!1;Pe.set(e,t);for(let n of se.values())Pt(n,t);for(let n of Ns.values())Pt(n,t);return!0}function G(t,e){let n=t.container.getProvider("heartbeat").getImmediate({optional:!0});return n&&n.triggerHeartbeat(),t.container.getProvider(e)}function Ft(t){return t==null?!1:t.settings!==void 0}var Ls={"no-app":"No Firebase App '{$appName}' has been created - call initializeApp() first","bad-app-name":"Illegal App name: '{$appName}'","duplicate-app":"Firebase App named '{$appName}' already exists with different {$mismatchedParam}. Existing: '{$oldValue}'. New: '{$newValue}'.","app-deleted":"Firebase App named '{$appName}' already deleted","server-app-deleted":"Firebase Server App has been deleted","no-options":"Need to provide options, when not being deployed to hosting via source.","invalid-app-argument":"firebase.{$appName}() takes either no argument or a Firebase App instance.","invalid-log-argument":"First argument to `onLog` must be null or a function.","idb-open":"Error thrown when opening IndexedDB. Original error: {$originalErrorMessage}.","idb-get":"Error thrown when reading from IndexedDB. Original error: {$originalErrorMessage}.","idb-set":"Error thrown when writing to IndexedDB. Original error: {$originalErrorMessage}.","idb-delete":"Error thrown when deleting from IndexedDB. Original error: {$originalErrorMessage}.","finalization-registry-not-supported":"FirebaseServerApp deleteOnDeref field defined but the JS runtime does not support FinalizationRegistry.","invalid-server-app-environment":"FirebaseServerApp is not for use in browser environments."},D=new U("app","Firebase",Ls);var Me=class{constructor(e,n,s){this._isDeleted=!1,this._options={...e},this._config={...n},this._name=n.name,this._automaticDataCollectionEnabled=n.automaticDataCollectionEnabled,this._container=s,this.container.addComponent(new w("app",()=>this,"PUBLIC"))}get automaticDataCollectionEnabled(){return this.checkDestroyed(),this._automaticDataCollectionEnabled}set automaticDataCollectionEnabled(e){this.checkDestroyed(),this._automaticDataCollectionEnabled=e}get name(){return this.checkDestroyed(),this._name}get options(){return this.checkDestroyed(),this._options}get config(){return this.checkDestroyed(),this._config}get container(){return this._container}get isDeleted(){return this._isDeleted}set isDeleted(e){this._isDeleted=e}checkDestroyed(){if(this.isDeleted)throw D.create("app-deleted",{appName:this._name})}};function Fe(t,e={}){let n=t;typeof e!="object"&&(e={name:e});let s={name:Le,automaticDataCollectionEnabled:!0,...e},i=s.name;if(typeof i!="string"||!i)throw D.create("bad-app-name",{appName:String(i)});if(n||(n=Ae()),!n)throw D.create("no-options");let r=se.get(i);if(r)if(Z(n,r.options)){if(Z(s,r.config))return r;throw D.create("duplicate-app",{appName:i,mismatchedParam:"config",oldValue:JSON.stringify(r.config),newValue:JSON.stringify(s)})}else throw D.create("duplicate-app",{appName:i,mismatchedParam:"options",oldValue:JSON.stringify(r.options),newValue:JSON.stringify(n)});let o=new te(i);for(let c of Pe.values())o.addComponent(c);let a=new Me(n,s,o);return se.set(i,a),a}function ie(t=Le){let e=se.get(t);if(!e&&t===Le&&Ae())return Fe();if(!e)throw D.create("no-app",{appName:t});return e}function C(t,e,n){let s=ks[t]??t;n&&(s+=`-${n}`);let i=s.match(/\s|\//),r=e.match(/\s|\//);if(i||r){let o=[`Unable to register library "${s}" with version "${e}":`];i&&o.push(`library name "${s}" contains illegal characters (whitespace or "/")`),i&&r&&o.push("and"),r&&o.push(`version name "${e}" contains illegal characters (whitespace or "/")`),v.warn(o.join(" "));return}M(new w(`${s}-version`,()=>({library:s,version:e}),"VERSION"))}var Ps="firebase-heartbeat-database",Ms=1,K="firebase-heartbeat-store",ve=null;function $t(){return ve||(ve=Nt(Ps,Ms,{upgrade:(t,e)=>{switch(e){case 0:try{t.createObjectStore(K)}catch(n){console.warn(n)}}}}).catch(t=>{throw D.create("idb-open",{originalErrorMessage:t.message})})),ve}async function xs(t){try{let n=(await $t()).transaction(K),s=await n.objectStore(K).get(Bt(t));return await n.done,s}catch(e){if(e instanceof I)v.warn(e.message);else{let n=D.create("idb-get",{originalErrorMessage:e?.message});v.warn(n.message)}}}async function Mt(t,e){try{let s=(await $t()).transaction(K,"readwrite");await s.objectStore(K).put(e,Bt(t)),await s.done}catch(n){if(n instanceof I)v.warn(n.message);else{let s=D.create("idb-set",{originalErrorMessage:n?.message});v.warn(s.message)}}}function Bt(t){return`${t.name}!${t.options.appId}`}var Us=1024,Fs=30,xe=class{constructor(e){this.container=e,this._heartbeatsCache=null;let n=this.container.getProvider("app").getImmediate();this._storage=new Ue(n),this._heartbeatsCachePromise=this._storage.read().then(s=>(this._heartbeatsCache=s,s))}async triggerHeartbeat(){try{let n=this.container.getProvider("platform-logger").getImmediate().getPlatformInfoString(),s=xt();if(this._heartbeatsCache?.heartbeats==null&&(this._heartbeatsCache=await this._heartbeatsCachePromise,this._heartbeatsCache?.heartbeats==null)||this._heartbeatsCache.lastSentHeartbeatDate===s||this._heartbeatsCache.heartbeats.some(i=>i.date===s))return;if(this._heartbeatsCache.heartbeats.push({date:s,agent:n}),this._heartbeatsCache.heartbeats.length>Fs){let i=Bs(this._heartbeatsCache.heartbeats);this._heartbeatsCache.heartbeats.splice(i,1)}return this._storage.overwrite(this._heartbeatsCache)}catch(e){v.warn(e)}}async getHeartbeatsHeader(){try{if(this._heartbeatsCache===null&&await this._heartbeatsCachePromise,this._heartbeatsCache?.heartbeats==null||this._heartbeatsCache.heartbeats.length===0)return"";let e=xt(),{heartbeatsToSend:n,unsentEntries:s}=$s(this._heartbeatsCache.heartbeats),i=Se(JSON.stringify({version:2,heartbeats:n}));return this._heartbeatsCache.lastSentHeartbeatDate=e,s.length>0?(this._heartbeatsCache.heartbeats=s,await this._storage.overwrite(this._heartbeatsCache)):(this._heartbeatsCache.heartbeats=[],this._storage.overwrite(this._heartbeatsCache)),i}catch(e){return v.warn(e),""}}};function xt(){return new Date().toISOString().substring(0,10)}function $s(t,e=Us){let n=[],s=t.slice();for(let i of t){let r=n.find(o=>o.agent===i.agent);if(r){if(r.dates.push(i.date),Ut(n)>e){r.dates.pop();break}}else if(n.push({agent:i.agent,dates:[i.date]}),Ut(n)>e){n.pop();break}s=s.slice(1)}return{heartbeatsToSend:n,unsentEntries:s}}var Ue=class{constructor(e){this.app=e,this._canUseIndexedDBPromise=this.runIndexedDBEnvironmentCheck()}async runIndexedDBEnvironmentCheck(){return z()?At().then(()=>!0).catch(()=>!1):!1}async read(){if(await this._canUseIndexedDBPromise){let n=await xs(this.app);return n?.heartbeats?n:{heartbeats:[]}}else return{heartbeats:[]}}async overwrite(e){if(await this._canUseIndexedDBPromise){let s=await this.read();return Mt(this.app,{lastSentHeartbeatDate:e.lastSentHeartbeatDate??s.lastSentHeartbeatDate,heartbeats:e.heartbeats})}else return}async add(e){if(await this._canUseIndexedDBPromise){let s=await this.read();return Mt(this.app,{lastSentHeartbeatDate:e.lastSentHeartbeatDate??s.lastSentHeartbeatDate,heartbeats:[...s.heartbeats,...e.heartbeats]})}else return}};function Ut(t){return Se(JSON.stringify({version:2,heartbeats:t})).length}function Bs(t){if(t.length===0)return-1;let e=0,n=t[0].date;for(let s=1;s<t.length;s++)t[s].date<n&&(n=t[s].date,e=s);return e}function Hs(t){M(new w("platform-logger",e=>new ke(e),"PRIVATE")),M(new w("heartbeat",e=>new xe(e),"PRIVATE")),C(Ne,Lt,t),C(Ne,Lt,"esm2020"),C("fire-js","")}Hs("");var Gs="firebase",Vs="13.3.0";C(Gs,Vs,"app");var He=new Map,Wt={activated:!1,tokenObservers:[]},Ws={initialized:!1,enabled:!1};function g(t){return He.get(t)||{...Wt}}function js(t,e){return He.set(t,e),He.get(t)}function fe(){return Ws}var je="https://content-firebaseappcheck.googleapis.com/v1",zs="exchangeRecaptchaV3Token",Ks="exchangeRecaptchaEnterpriseToken",Ys="exchangeDebugToken",Ht={RETRIAL_MIN_WAIT:30*1e3,RETRIAL_MAX_WAIT:960*1e3},qs=1440*60*1e3;var Ge=class{constructor(e,n,s,i,r){if(this.operation=e,this.retryPolicy=n,this.getWaitDuration=s,this.lowerBound=i,this.upperBound=r,this.pending=null,this.nextErrorWaitInterval=i,i>r)throw new Error("Proactive refresh lower bound greater than upper bound!")}start(){this.nextErrorWaitInterval=this.lowerBound,this.process(!0).catch(()=>{})}stop(){this.pending&&(this.pending.reject("cancelled"),this.pending=null)}isRunning(){return!!this.pending}async process(e){this.stop();try{this.pending=new S,this.pending.promise.catch(n=>{}),await Js(this.getNextRun(e)),this.pending.resolve(),await this.pending.promise,this.pending=new S,this.pending.promise.catch(n=>{}),await this.operation(),this.pending.resolve(),await this.pending.promise,this.process(!0).catch(()=>{})}catch(n){this.retryPolicy(n)?this.process(!1).catch(()=>{}):this.stop()}}getNextRun(e){if(e)return this.nextErrorWaitInterval=this.lowerBound,this.getWaitDuration();{let n=this.nextErrorWaitInterval;return this.nextErrorWaitInterval*=2,this.nextErrorWaitInterval>this.upperBound&&(this.nextErrorWaitInterval=this.upperBound),n}}};function Js(t){return new Promise(e=>{setTimeout(e,t)})}var Xs={"already-initialized":"You have already called initializeAppCheck() for FirebaseApp {$appName} with different options. To avoid this error, call initializeAppCheck() with the same options as when it was originally called. This will return the already initialized instance.","use-before-activation":"App Check is being used before initializeAppCheck() is called for FirebaseApp {$appName}. Call initializeAppCheck() before instantiating other Firebase services.","fetch-network-error":"Fetch failed to connect to a network. Check Internet connection. Original error: {$originalErrorMessage}.","fetch-parse-error":"Fetch client could not parse response. Original error: {$originalErrorMessage}.","fetch-status-error":"Fetch server returned an HTTP error status. HTTP status: {$httpStatus}.","storage-open":"Error thrown when opening storage. Original error: {$originalErrorMessage}.","storage-get":"Error thrown when reading from storage. Original error: {$originalErrorMessage}.","storage-set":"Error thrown when writing to storage. Original error: {$originalErrorMessage}.","recaptcha-error":"ReCAPTCHA error.","initial-throttle":"{$httpStatus} error. Attempts allowed again after {$time}",throttled:"Requests throttled due to previous {$httpStatus} error. Attempts allowed again after {$time}"},_=new U("appCheck","AppCheck",Xs);function ae(t=!1){return t?self.grecaptcha?.enterprise:self.grecaptcha}function ze(t){if(!g(t).activated)throw _.create("use-before-activation",{appName:t.name})}function Ke(t){let e=Math.round(t/1e3),n=Math.floor(e/(3600*24)),s=Math.floor((e-n*3600*24)/3600),i=Math.floor((e-n*3600*24-s*3600)/60),r=e-n*3600*24-s*3600-i*60,o="";return n&&(o+=re(n)+"d:"),s&&(o+=re(s)+"h:"),o+=re(i)+"m:"+re(r)+"s",o}function re(t){return t===0?"00":t>=10?t.toString():"0"+t}async function he({url:t,body:e},n){let s={"Content-Type":"application/json"},i=n.getImmediate({optional:!0});if(i){let h=await i.getHeartbeatsHeader();h&&(s["X-Firebase-Client"]=h)}let r={method:"POST",body:JSON.stringify(e),headers:s},o;try{o=await fetch(t,r)}catch(h){throw _.create("fetch-network-error",{originalErrorMessage:h?.message})}if(o.status!==200)throw _.create("fetch-status-error",{httpStatus:o.status});let a;try{a=await o.json()}catch(h){throw _.create("fetch-parse-error",{originalErrorMessage:h?.message})}let c=a.ttl.match(/^([\d.]+)(s)$/);if(!c||!c[2]||isNaN(Number(c[1])))throw _.create("fetch-parse-error",{originalErrorMessage:`ttl field (timeToLive) is not in standard Protobuf Duration format: ${a.ttl}`});let l=Number(c[1])*1e3,f=Date.now();return{token:a.token,expireTimeMillis:f+l,issuedAtTimeMillis:f}}function Qs(t,e){let{projectId:n,appId:s,apiKey:i}=t.options;return{url:`${je}/projects/${n}/apps/${s}:${zs}?key=${i}`,body:{recaptcha_v3_token:e}}}function Zs(t,e){let{projectId:n,appId:s,apiKey:i}=t.options;return{url:`${je}/projects/${n}/apps/${s}:${Ks}?key=${i}`,body:{recaptcha_enterprise_token:e}}}function jt(t,e){let{projectId:n,appId:s,apiKey:i}=t.options;return{url:`${je}/projects/${n}/apps/${s}:${Ys}?key=${i}`,body:{debug_token:e}}}var ei="firebase-app-check-database",ti=1,Y="firebase-app-check-store",zt="debug-token",oe=null;function Kt(){return oe||(oe=new Promise((t,e)=>{try{let n=indexedDB.open(ei,ti);n.onsuccess=s=>{t(s.target.result)},n.onerror=s=>{e(_.create("storage-open",{originalErrorMessage:s.target.error?.message}))},n.onupgradeneeded=s=>{let i=s.target.result;s.oldVersion===0&&i.createObjectStore(Y,{keyPath:"compositeKey"})}}catch(n){e(_.create("storage-open",{originalErrorMessage:n?.message}))}}),oe)}function ni(t){return qt(Jt(t))}function si(t,e){return Yt(Jt(t),e)}function ii(t){return Yt(zt,t)}function ri(){return qt(zt)}async function Yt(t,e){let s=(await Kt()).transaction(Y,"readwrite"),r=s.objectStore(Y).put({compositeKey:t,value:e});return new Promise((o,a)=>{r.onsuccess=c=>{o()},s.onerror=c=>{a(_.create("storage-set",{originalErrorMessage:c.target.error?.message}))}})}async function qt(t){let n=(await Kt()).transaction(Y,"readonly"),i=n.objectStore(Y).get(t);return new Promise((r,o)=>{i.onsuccess=a=>{let c=a.target.result;r(c?c.value:void 0)},n.onerror=a=>{o(_.create("storage-get",{originalErrorMessage:a.target.error?.message}))}})}function Jt(t){return`${t.options.appId}-${t.name}`}var x=new P("@firebase/app-check");async function oi(t){if(z()){let e;try{e=await ni(t)}catch(n){x.warn(`Failed to read token from IndexedDB. Error: ${n}`)}return e}}function $e(t,e){return z()?si(t,e).catch(n=>{x.warn(`Failed to write token to IndexedDB. Error: ${n}`)}):Promise.resolve()}async function ai(t){let e;try{e=await ri()}catch{}if(e)return e;{let n=crypto.randomUUID(),s=`To use this token for app debugging, register it with your project.
+
+Firebase App Check debug token: ${n}
+
+`,i=t?.options.appId,r=t?.options.projectId;return r&&i?s+=`You can do so in the Firebase Console:
+https://console.firebase.google.com/project/${r}/appcheck/apps?selectedAppId=${i}
+
+Or using the Firebase CLI:
+firebase appcheck:debugtokens:create ${n} --project ${r} --app ${i}
+
+`:s+=`You will need to add it to your app's App Check settings in the Firebase Console for it to work.
+
+`,s+=`Note: To keep your project secure, please revoke and delete this token using the
+Firebase Console or the CLI (\`firebase appcheck:debugtokens:delete\`) when you finish debugging.
+
+Warning: This debug token is a secret and should not be shared or uploaded to source code.
+
+Debug Token Guide: https://firebase.google.com/docs/app-check/web/debug-provider
+Firebase CLI install instructions: https://firebase.google.com/docs/cli
+`,console.log(s),ii(n).catch(o=>x.warn(`Failed to persist debug token to IndexedDB. Error: ${o}`)),n}}function Ye(){return fe().enabled}async function qe(){let t=fe();if(t.enabled&&t.token)return t.token.promise;throw Error(`
+            Can't get debug token in production mode.
+        `)}function ci(t){let e=j(),n=fe();if(n.initialized=!0,typeof e.FIREBASE_APPCHECK_DEBUG_TOKEN!="string"&&e.FIREBASE_APPCHECK_DEBUG_TOKEN!==!0)return;n.enabled=!0;let s=new S;n.token=s,typeof e.FIREBASE_APPCHECK_DEBUG_TOKEN=="string"?s.resolve(e.FIREBASE_APPCHECK_DEBUG_TOKEN):s.resolve(ai(t))}var li={error:"UNKNOWN_ERROR"};function ui(t){return Q.encodeString(JSON.stringify(t),!1)}async function Ve(t,e=!1,n=!1){let s=t.app;ze(s);let i=g(s),r=i.token,o;if(r&&!V(r)&&(i.token=void 0,r=void 0),!r){let l=await i.cachedTokenPromise;l&&(V(l)?r=l:await $e(s,void 0))}if(!e&&r&&V(r))return{token:r.token};let a=!1;if(Ye())try{let l=await qe();i.exchangeTokenPromise||(i.exchangeTokenPromise=he(jt(s,l),t.heartbeatServiceProvider).finally(()=>{i.exchangeTokenPromise=void 0}),a=!0);let f=await i.exchangeTokenPromise;return await $e(s,f),i.token=f,{token:f.token}}catch(l){return l.code==="appCheck/throttled"||l.code==="appCheck/initial-throttle"?x.warn(l.message):n&&x.error(l),Be(l)}try{i.exchangeTokenPromise||(i.exchangeTokenPromise=i.provider.getToken().finally(()=>{i.exchangeTokenPromise=void 0}),a=!0),r=await g(s).exchangeTokenPromise}catch(l){l.code==="appCheck/throttled"||l.code==="appCheck/initial-throttle"?x.warn(l.message):n&&x.error(l),o=l}let c;return r?o?V(r)?c={token:r.token,internalError:o}:c=Be(o):(c={token:r.token},i.token=r,await $e(s,r)):c=Be(o),a&&Zt(s,c),c}async function di(t){let e=t.app;ze(e);let{provider:n}=g(e);if(Ye()){let s=await qe(),i=jt(e,s);i.body.limited_use=!0;let{token:r}=await he(i,t.heartbeatServiceProvider);return{token:r}}else{let{token:s}=await n.getToken(!0);return{token:s}}}function Xt(t,e,n,s){let{app:i}=t,r=g(i),o={next:n,error:s,type:e};if(r.tokenObservers=[...r.tokenObservers,o],r.token&&V(r.token)){let a=r.token;Promise.resolve().then(()=>{n({token:a.token}),Gt(t)}).catch(()=>{})}r.cachedTokenPromise.then(()=>Gt(t))}function Qt(t,e){let n=g(t),s=n.tokenObservers.filter(i=>i.next!==e);s.length===0&&n.tokenRefresher&&n.tokenRefresher.isRunning()&&n.tokenRefresher.stop(),n.tokenObservers=s}function Gt(t){let{app:e}=t,n=g(e),s=n.tokenRefresher;s||(s=fi(t),n.tokenRefresher=s),!s.isRunning()&&n.isTokenAutoRefreshEnabled&&s.start()}function fi(t){let{app:e}=t;return new Ge(async()=>{let n=g(e),s;if(n.token?s=await Ve(t,!0):s=await Ve(t),s.error)throw s.error;if(s.internalError)throw s.internalError},()=>!0,()=>{let n=g(e);if(n.token){let s=n.token.issuedAtTimeMillis+(n.token.expireTimeMillis-n.token.issuedAtTimeMillis)*.5+3e5,i=n.token.expireTimeMillis-300*1e3;return s=Math.min(s,i),Math.max(0,s-Date.now())}else return 0},Ht.RETRIAL_MIN_WAIT,Ht.RETRIAL_MAX_WAIT)}function Zt(t,e){let n=g(t).tokenObservers;for(let s of n)try{s.type==="EXTERNAL"&&e.error!=null?s.error(e.error):s.next(e)}catch{}}function V(t){return t.expireTimeMillis-Date.now()>0}function Be(t){return{token:ui(li),error:t}}var We=class{constructor(e,n){this.app=e,this.heartbeatServiceProvider=n}_delete(){let{tokenObservers:e}=g(this.app);for(let n of e)Qt(this.app,n.next);return Promise.resolve()}};function hi(t,e){return new We(t,e)}function pi(t){return{getToken:e=>Ve(t,e),getLimitedUseToken:()=>di(t),addTokenListener:e=>Xt(t,"INTERNAL",e),removeTokenListener:e=>Qt(t.app,e)}}var gi="@firebase/app-check",mi="0.13.1";var Ei="https://www.google.com/recaptcha/api.js",_i="https://www.google.com/recaptcha/enterprise.js";function bi(t,e){let n=new S,s=g(t);s.reCAPTCHAState={initialized:n};let i=en(t),r=ae(!1);return r?ce(t,e,r,i,n):Si(()=>{let o=ae(!1);if(!o)throw new Error("no recaptcha");ce(t,e,o,i,n)}),n.promise}function yi(t,e){let n=new S,s=g(t);s.reCAPTCHAState={initialized:n};let i=en(t),r=ae(!0);return r?ce(t,e,r,i,n):Ai(()=>{let o=ae(!0);if(!o)throw new Error("no recaptcha");ce(t,e,o,i,n)}),n.promise}function ce(t,e,n,s,i){n.ready(()=>{wi(t,e,n,s),i.resolve(n)})}function en(t){let e=`fire_app_check_${t.name}`,n=document.createElement("div");return n.id=e,n.style.display="none",document.body.appendChild(n),e}async function tn(t){ze(t);let n=await g(t).reCAPTCHAState.initialized.promise;return new Promise((s,i)=>{let r=g(t).reCAPTCHAState;n.ready(()=>{s(n.execute(r.widgetId,{action:"fire_app_check"}))})})}function wi(t,e,n,s){let i=n.render(s,{sitekey:e,size:"invisible",callback:()=>{g(t).reCAPTCHAState.succeeded=!0},"error-callback":()=>{g(t).reCAPTCHAState.succeeded=!1}}),r=g(t);r.reCAPTCHAState={...r.reCAPTCHAState,widgetId:i}}function Si(t){let e=document.createElement("script");e.src=Ei,e.onload=t,document.head.appendChild(e)}function Ai(t){let e=document.createElement("script");e.src=_i+"?render=explicit",e.onload=t,document.head.appendChild(e)}var le=class t{constructor(e){this._siteKey=e,this._throttleData=null}async getToken(e=!1){sn(this._throttleData);let n=await tn(this._app).catch(i=>{throw _.create("recaptcha-error")});if(!g(this._app).reCAPTCHAState?.succeeded)throw _.create("recaptcha-error");let s;try{let i=Qs(this._app,n);e&&(i.body.limited_use=!0),s=await he(i,this._heartbeatServiceProvider)}catch(i){throw i.code?.includes("fetch-status-error")?(this._throttleData=nn(Number(i.customData?.httpStatus),this._throttleData),_.create("initial-throttle",{time:Ke(this._throttleData.allowRequestsAfter-Date.now()),httpStatus:this._throttleData.httpStatus})):i}return this._throttleData=null,s}initialize(e){this._app=e,this._heartbeatServiceProvider=G(e,"heartbeat"),bi(e,this._siteKey).catch(()=>{})}isEqual(e){return e instanceof t?this._siteKey===e._siteKey:!1}},ue=class t{constructor(e){this._siteKey=e,this._throttleData=null}async getToken(e=!1){sn(this._throttleData);let n=await tn(this._app).catch(i=>{throw _.create("recaptcha-error")});if(!g(this._app).reCAPTCHAState?.succeeded)throw _.create("recaptcha-error");let s;try{let i=Zs(this._app,n);e&&(i.body.limited_use=!0),s=await he(i,this._heartbeatServiceProvider)}catch(i){throw i.code?.includes("fetch-status-error")?(this._throttleData=nn(Number(i.customData?.httpStatus),this._throttleData),_.create("initial-throttle",{time:Ke(this._throttleData.allowRequestsAfter-Date.now()),httpStatus:this._throttleData.httpStatus})):i}return this._throttleData=null,s}initialize(e){this._app=e,this._heartbeatServiceProvider=G(e,"heartbeat"),yi(e,this._siteKey).catch(()=>{})}isEqual(e){return e instanceof t?this._siteKey===e._siteKey:!1}},de=class t{constructor(e){this._customProviderOptions=e}async getToken(){let e=await this._customProviderOptions.getToken(),n=Tt(e.token),s=n!==null&&n<Date.now()&&n>0?n*1e3:Date.now();return{...e,issuedAtTimeMillis:s}}initialize(e){this._app=e}isEqual(e){return e instanceof t?this._customProviderOptions.getToken.toString()===e._customProviderOptions.getToken.toString():!1}};function nn(t,e){if(t===404||t===403)return{backoffCount:1,allowRequestsAfter:Date.now()+qs,httpStatus:t};{let n=e?e.backoffCount:0,s=Ct(n,1e3,2);return{backoffCount:n+1,allowRequestsAfter:Date.now()+s,httpStatus:t}}}function sn(t){if(t&&Date.now()-t.allowRequestsAfter<=0)throw _.create("throttled",{time:Ke(t.allowRequestsAfter-Date.now()),httpStatus:t.httpStatus})}function rn(t=ie(),e){t=ee(t);let n=G(t,"app-check");if(fe().initialized||ci(t),Ye()&&qe().then(i=>{console.log(`Firebase App Check debug token: ${i}`)}),n.isInitialized()){let i=n.getImmediate(),r=n.getOptions();if(r&&!!r.isTokenAutoRefreshEnabled==!!e.isTokenAutoRefreshEnabled&&r.provider?.isEqual(e.provider))return i;throw _.create("already-initialized",{appName:t.name})}let s=n.initialize({options:e});return Ti(t,e.provider,e.isTokenAutoRefreshEnabled),g(t).isTokenAutoRefreshEnabled&&Xt(s,"INTERNAL",()=>{}),s}function Ti(t,e,n=!1){let s=js(t,{...Wt});s.activated=!0,s.provider=e,s.cachedTokenPromise=oi(t).then(i=>(i&&V(i)&&(s.token=i,Zt(t,{token:i.token})),i)),s.isTokenAutoRefreshEnabled=n&&t.automaticDataCollectionEnabled,!t.automaticDataCollectionEnabled&&n&&x.warn("`isTokenAutoRefreshEnabled` is true but `automaticDataCollectionEnabled` was set to false during `initializeApp()`. This blocks automatic token refresh."),s.provider.initialize(t)}var Ci="app-check",Vt="app-check-internal";function Ri(){M(new w(Ci,t=>{let e=t.getProvider("app").getImmediate(),n=t.getProvider("heartbeat");return hi(e,n)},"PUBLIC").setInstantiationMode("EXPLICIT").setInstanceCreatedCallback((t,e,n)=>{t.getProvider(Vt).initialize()})),M(new w(Vt,t=>{let e=t.getProvider("app-check").getImmediate();return pi(e)},"PUBLIC").setInstantiationMode("EXPLICIT")),C(gi,mi)}Ri();var on="@firebase/ai",et="3.1.0";var W="AI",Oi="global",Ii="firebasevertexai.googleapis.com",ge="v1beta",an=et,Di="gl-js",vi="hybrid",ki=180*1e3,Ni="gemini-3.5-flash-lite";var d=class t extends I{constructor(e,n,s){let i=W,r=`${i}/${e}`,o=`${i}: ${n} (${r})`;super(e,o),this.code=e,this.customErrorData=s,Error.captureStackTrace&&Error.captureStackTrace(this,t),Object.setPrototypeOf(this,t.prototype),this.toString=()=>o}};var cn=["user","model","function","system"];var pn={HARM_SEVERITY_NEGLIGIBLE:"HARM_SEVERITY_NEGLIGIBLE",HARM_SEVERITY_LOW:"HARM_SEVERITY_LOW",HARM_SEVERITY_MEDIUM:"HARM_SEVERITY_MEDIUM",HARM_SEVERITY_HIGH:"HARM_SEVERITY_HIGH",HARM_SEVERITY_UNSUPPORTED:"HARM_SEVERITY_UNSUPPORTED"};var b={STOP:"STOP",MAX_TOKENS:"MAX_TOKENS",SAFETY:"SAFETY",RECITATION:"RECITATION",OTHER:"OTHER",BLOCKLIST:"BLOCKLIST",PROHIBITED_CONTENT:"PROHIBITED_CONTENT",SPII:"SPII",MALFORMED_FUNCTION_CALL:"MALFORMED_FUNCTION_CALL",IMAGE_SAFETY:"IMAGE_SAFETY",IMAGE_PROHIBITED_CONTENT:"IMAGE_PROHIBITED_CONTENT",IMAGE_OTHER:"IMAGE_OTHER",NO_IMAGE:"NO_IMAGE",IMAGE_RECITATION:"IMAGE_RECITATION",LANGUAGE:"LANGUAGE",UNEXPECTED_TOOL_CALL:"UNEXPECTED_TOOL_CALL",TOO_MANY_TOOL_CALLS:"TOO_MANY_TOOL_CALLS",MISSING_THOUGHT_SIGNATURE:"MISSING_THOUGHT_SIGNATURE",MALFORMED_RESPONSE:"MALFORMED_RESPONSE"};var y={PREFER_ON_DEVICE:"prefer_on_device",ONLY_ON_DEVICE:"only_on_device",ONLY_IN_CLOUD:"only_in_cloud",PREFER_IN_CLOUD:"prefer_in_cloud"},R={ON_DEVICE:"on_device",IN_CLOUD:"in_cloud"};var u={ERROR:"error",REQUEST_ERROR:"request-error",RESPONSE_ERROR:"response-error",FETCH_ERROR:"fetch-error",SESSION_CLOSED:"session-closed",INVALID_CONTENT:"invalid-content",API_NOT_ENABLED:"api-not-enabled",ALREADY_INITIALIZED:"already-initialized",INVALID_SCHEMA:"invalid-schema",NO_API_KEY:"no-api-key",NO_APP_ID:"no-app-id",NO_MODEL:"no-model",NO_PROJECT_ID:"no-project-id",PARSE_FAILED:"parse-failed",UNSUPPORTED:"unsupported"};var H={STRING:"string",NUMBER:"number",INTEGER:"integer",BOOLEAN:"boolean",ARRAY:"array",OBJECT:"object"};var N={AGENT_PLATFORM:"AGENT_PLATFORM",GOOGLE_AI:"GOOGLE_AI"};var me=class{constructor(e){this.backendType=e}},B=class extends me{constructor(){super(N.GOOGLE_AI)}_getModelPath(e,n){return`/${ge}/projects/${e}/${n}`}_getTemplatePath(e,n){return`/${ge}/projects/${e}/templates/${n}`}},Ee=class extends me{constructor(e){super(N.AGENT_PLATFORM),this.location=Oi,e&&(this.location=e)}_getModelPath(e,n){return`/${ge}/projects/${e}/locations/${this.location}/${n}`}_getTemplatePath(e,n){return`/${ge}/projects/${e}/locations/${this.location}/templates/${n}`}};function Li(t){if(t instanceof B)return`${W}/googleai`;if(t instanceof Ee)return`${W}/agentplatform/${t.location}`;throw new d(u.ERROR,`Invalid backend: ${JSON.stringify(t.backendType)}`)}function Pi(t){let e=t.split("/");if(e[0]!==W)throw new d(u.ERROR,`Invalid instance identifier, unknown prefix '${e[0]}'`);switch(e[1]){case"agentplatform":let s=e[2];if(!s)throw new d(u.ERROR,`Invalid instance identifier, unknown location '${t}'`);return new Ee(s);case"googleai":return new B;default:throw new d(u.ERROR,`Invalid instance identifier string: '${t}'`)}}var E=new P("@firebase/ai"),k;(function(t){t.UNAVAILABLE="unavailable",t.DOWNLOADABLE="downloadable",t.DOWNLOADING="downloading",t.AVAILABLE="available"})(k||(k={}));var gn={type:"text",languages:["en"]},Je=[gn,{type:"image"}],Xe=[gn],_e=class t{constructor(e,n,s){this.languageModelProvider=e,this.mode=n,this.downloadPromise=null,this.onDeviceParams={createOptions:{expectedInputs:Je,expectedOutputs:Xe}},s&&(this.onDeviceParams=s,this.onDeviceParams.createOptions?(this.onDeviceParams.createOptions.expectedInputs||(this.onDeviceParams.createOptions.expectedInputs=Je),this.onDeviceParams.createOptions.expectedOutputs||(this.onDeviceParams.createOptions.expectedOutputs=Xe)):this.onDeviceParams.createOptions={expectedInputs:Je,expectedOutputs:Xe})}async isAvailable(e){if(!this.mode)return E.debug("On-device inference unavailable because mode is undefined."),!1;if(this.mode===y.ONLY_IN_CLOUD)return E.debug('On-device inference unavailable because mode is "only_in_cloud".'),!1;let n=await this.languageModelProvider?.availability(this.onDeviceParams.createOptions);if(this.mode===y.ONLY_ON_DEVICE){if(n===k.UNAVAILABLE)throw new d(u.API_NOT_ENABLED,"Local LanguageModel API not available in this environment.");if(n===k.DOWNLOADABLE||n===k.DOWNLOADING){E.debug("Waiting for download of LanguageModel to complete.");try{await this.downloadPromise}catch(s){throw new d(u.ERROR,s.message)}return!0}return!0}return n!==k.AVAILABLE?(E.debug(`On-device inference unavailable because availability is "${n}".`),!1):t.isOnDeviceRequest(e)?!0:(E.debug("On-device inference unavailable because request is incompatible."),!1)}async generateContent(e){let n=await this.createSession(),s=await Promise.all(e.contents.map(t.toLanguageModelMessage)),i=await n.prompt(s,this.onDeviceParams.promptOptions);return t.toResponse(i)}async generateContentStream(e){let n=await this.createSession(),s=await Promise.all(e.contents.map(t.toLanguageModelMessage)),i=n.promptStreaming(s,this.onDeviceParams.promptOptions);return t.toStreamResponse(i)}async countTokens(e){throw new d(u.REQUEST_ERROR,"Count Tokens is not yet available for on-device model.")}static isOnDeviceRequest(e){if(e.contents.length===0)return E.debug("Empty prompt rejected for on-device inference."),!1;for(let n of e.contents){if(n.parts.some(s=>"functionResponse"in s))return E.debug("Content with a function response part rejected for on-device inference."),!1;for(let s of n.parts)if("inlineData"in s&&s.inlineData&&t.SUPPORTED_MIME_TYPES.indexOf(s.inlineData.mimeType)===-1)return E.debug(`Unsupported mime type "${s.inlineData.mimeType}" rejected for on-device inference.`),!1}return!0}async downloadIfAvailable(e){let n=await this.languageModelProvider?.availability(this.onDeviceParams.createOptions);return(n===k.DOWNLOADABLE||n===k.DOWNLOADING)&&this.download(e),n}download(e){if(this.downloadPromise)return;let n={...this.onDeviceParams.createOptions};n&&!n.monitor&&e&&(n.monitor=s=>{s.addEventListener("downloadprogress",i=>{e(i.loaded)})}),this.downloadPromise=this.languageModelProvider?.create(n).finally(()=>{this.downloadPromise=null})}static async toLanguageModelMessage(e){let n=await Promise.all(e.parts.map(t.toLanguageModelMessageContent));return{role:t.toLanguageModelMessageRole(e.role),content:n}}static async toLanguageModelMessageContent(e){if("text"in e&&typeof e.text=="string")return{type:"text",value:e.text};if("inlineData"in e&&e.inlineData){let s=await(await fetch(`data:${e.inlineData.mimeType};base64,${e.inlineData.data}`)).blob();return{type:"image",value:await createImageBitmap(s)}}throw new d(u.REQUEST_ERROR,"Processing of this Part type is not currently supported.")}static toLanguageModelMessageRole(e){return e==="model"?"assistant":"user"}async createSession(){if(!this.languageModelProvider)throw new d(u.UNSUPPORTED,"Chrome AI requested for unsupported browser version.");let e=await this.languageModelProvider.create(this.onDeviceParams.createOptions);return this.oldSession&&this.oldSession.destroy(),this.oldSession=e,e}static toResponse(e){return{json:async()=>({candidates:[{content:{parts:[{text:e}]}}]})}}static toStreamResponse(e){let n=new TextEncoder;return{body:e.pipeThrough(new TransformStream({transform(s,i){let r=JSON.stringify({candidates:[{content:{role:"model",parts:[{text:s}]}}]});i.enqueue(n.encode(`data: ${r}
+
+`))}}))}}};_e.SUPPORTED_MIME_TYPES=["image/jpeg","image/png"];function Mi(t,e,n){let i=(e||j()).LanguageModel;if(i&&t)return new _e(i,t,n)}var tt=class{constructor(e,n,s,i,r){this.app=e,this.backend=n,this.chromeAdapterFactory=r;let o=i?.getImmediate({optional:!0}),a=s?.getImmediate({optional:!0});this.auth=a||null,this.appCheck=o||null}_delete(){return Promise.resolve()}set options(e){this._options=e}get options(){return this._options}};function xi(t,{instanceIdentifier:e}){if(!e)throw new d(u.ERROR,"AIService instance identifier is undefined.");let n=Pi(e),s=t.getProvider("app").getImmediate(),i=t.getProvider("auth-internal"),r=t.getProvider("app-check-internal");return new tt(s,n,i,r,Mi)}function Ui(t){if(t.app?.options?.apiKey)if(t.app?.options?.projectId){if(!t.app?.options?.appId)throw new d(u.NO_APP_ID,'The "appId" field is empty in the local Firebase config. Firebase AI requires this field to contain a valid app ID.')}else throw new d(u.NO_PROJECT_ID,'The "projectId" field is empty in the local Firebase config. Firebase AI requires this field to contain a valid project ID.');else throw new d(u.NO_API_KEY,'The "apiKey" field is empty in the local Firebase config. Firebase AI requires this field to contain a valid API key.');let e={apiKey:t.app.options.apiKey,project:t.app.options.projectId,appId:t.app.options.appId,automaticDataCollectionEnabled:t.app.automaticDataCollectionEnabled,backend:t.backend};if(Ft(t.app)&&t.app.settings.appCheckToken){let n=t.app.settings.appCheckToken;e.getAppCheckToken=()=>Promise.resolve({token:n})}else t.appCheck&&(t.options?.useLimitedUseAppCheckTokens?e.getAppCheckToken=()=>t.appCheck.getLimitedUseToken():e.getAppCheckToken=()=>t.appCheck.getToken());return t.auth&&(e.getAuthToken=()=>t.auth.getToken()),e}var nt=class t{constructor(e,n){this._apiSettings=Ui(e),this.model=t.normalizeModelName(n,this._apiSettings.backend.backendType)}static normalizeModelName(e,n){return n===N.GOOGLE_AI?t.normalizeGoogleAIModelName(e):t.normalizeVertexAIModelName(e)}static normalizeGoogleAIModelName(e){return`models/${e}`}static normalizeVertexAIModelName(e){let n;return e.includes("/")?e.startsWith("models/")?n=`publishers/google/${e}`:n=e:n=`publishers/google/models/${e}`,n}};var Fi="Timeout has expired.",Qe="AbortError",st=class{constructor(e){this.params=e}toString(){let e=new URL(this.baseUrl);return e.pathname=this.pathname,e.search=this.queryParams.toString(),e.toString()}get pathname(){return this.params.templateId?`${this.params.apiSettings.backend._getTemplatePath(this.params.apiSettings.project,this.params.templateId)}:${this.params.task}`:`${this.params.apiSettings.backend._getModelPath(this.params.apiSettings.project,this.params.model)}:${this.params.task}`}get baseUrl(){return this.params.singleRequestOptions?.baseUrl??`https://${Ii}`}get queryParams(){let e=new URLSearchParams;return this.params.stream&&e.set("alt","sse"),e}};function $i(t){let e=[];return e.push(`${Di}/${an}`),e.push(`fire/${an}`),(t.params.apiSettings.inferenceMode===y.PREFER_ON_DEVICE||t.params.apiSettings.inferenceMode===y.PREFER_IN_CLOUD)&&e.push(vi),e.join(" ")}async function Bi(t){let e=new Headers;if(e.append("Content-Type","application/json"),e.append("x-goog-api-client",$i(t)),e.append("x-goog-api-key",t.params.apiSettings.apiKey),t.params.apiSettings.automaticDataCollectionEnabled&&e.append("X-Firebase-Appid",t.params.apiSettings.appId),t.params.apiSettings.getAppCheckToken){let n=await t.params.apiSettings.getAppCheckToken();n&&(e.append("X-Firebase-AppCheck",n.token),n.error&&E.warn(`Unable to obtain a valid App Check token: ${n.error.message}`))}if(t.params.apiSettings.getAuthToken){let n=await t.params.apiSettings.getAuthToken();n&&e.append("Authorization",`Firebase ${n.accessToken}`)}return e}async function ht(t,e){let n=new st(t),s,i=t.singleRequestOptions?.signal,r=t.singleRequestOptions?.timeout!=null&&t.singleRequestOptions.timeout>=0?t.singleRequestOptions.timeout:ki,o=new AbortController,a=setTimeout(()=>{o.abort(new DOMException(Fi,Qe)),E.debug(`Aborting request to ${n} due to timeout (${r}ms)`)},r),c=AbortSignal.any(i?[i,o.signal]:[o.signal]);if(i&&i.aborted)throw clearTimeout(a),new DOMException(i.reason??"Aborted externally before fetch",Qe);try{let l={method:"POST",headers:await Bi(n),signal:c,body:e};if(s=await fetch(n.toString(),l),!s.ok){let f="",h;try{let m=await s.json();f=m.error.message,m.error.details&&(f+=` ${JSON.stringify(m.error.details)}`,h=m.error.details)}catch{}throw s.status===403&&h&&h.some(m=>m.reason==="SERVICE_DISABLED")&&h.some(m=>m.links?.[0]?.description.includes("Google developers console API activation"))?new d(u.API_NOT_ENABLED,`The Firebase AI SDK requires the Firebase AI API ('firebasevertexai.googleapis.com') to be enabled in your Firebase project. Enable this API by visiting the Firebase Console at https://console.firebase.google.com/project/${n.params.apiSettings.project}/ailogic/ and clicking "Get started". If you enabled this API recently, wait a few minutes for the action to propagate to our systems and then retry.`,{status:s.status,statusText:s.statusText,errorDetails:h}):new d(u.FETCH_ERROR,`Error fetching from ${n}: [${s.status} ${s.statusText}] ${f}`,{status:s.status,statusText:s.statusText,errorDetails:h})}}catch(l){let f=l;throw l.code!==u.FETCH_ERROR&&l.code!==u.API_NOT_ENABLED&&l instanceof Error&&l.name!==Qe&&(f=new d(u.ERROR,`Error fetching from ${n.toString()}: ${l.message}`),f.stack=l.stack),f}finally{clearTimeout(a)}return s}function pe(t){if(t.candidates&&t.candidates.length>0){if(t.candidates.length>1&&E.warn(`This response had ${t.candidates.length} candidates. Returning text from the first candidate only. Access response.candidates directly to use the other candidates.`),En(t.candidates[0]))throw new d(u.RESPONSE_ERROR,`Response error: ${$(t)}. Response body stored in error.response`,{response:t});return!0}else return!1}function O(t){return"type"in t&&t.type?t:t.text!==void 0?{...t,type:"text"}:t.inlineData!==void 0?{...t,type:"inlineData"}:t.functionCall!==void 0?{...t,type:"functionCall"}:t.functionResponse!==void 0?{...t,type:"functionResponse"}:t.fileData!==void 0?{...t,type:"fileData"}:t.executableCode!==void 0?{...t,type:"executableCode"}:t.codeExecutionResult!==void 0?{...t,type:"codeExecutionResult"}:t}function be(t,e=R.IN_CLOUD){if(t.candidates?.[0]&&!t.candidates[0].hasOwnProperty("index")&&(t.candidates[0].index=0),t.candidates)for(let s of t.candidates)s.content?.parts&&(s.content.parts=s.content.parts.map(O));let n=Hi(t);return n.inferenceSource=e,n}function Hi(t){return t.text=()=>{if(pe(t))return ln(t,e=>!("thought"in e&&e.thought));if(t.promptFeedback)throw new d(u.RESPONSE_ERROR,`Text not available. ${$(t)}`,{response:t});return""},t.thoughtSummary=()=>{if(pe(t)){let e=ln(t,n=>!!("thought"in n&&n.thought));return e===""?void 0:e}else if(t.promptFeedback)throw new d(u.RESPONSE_ERROR,`Thought summary not available. ${$(t)}`,{response:t})},t.inlineDataParts=()=>{if(pe(t))return Gi(t);if(t.promptFeedback)throw new d(u.RESPONSE_ERROR,`Data not available. ${$(t)}`,{response:t})},t.functionCalls=()=>{if(pe(t))return mn(t);if(t.promptFeedback)throw new d(u.RESPONSE_ERROR,`Function call not available. ${$(t)}`,{response:t})},t}function ln(t,e){let n=[];if(t.candidates?.[0].content?.parts)for(let s of t.candidates?.[0].content?.parts){let i=O(s);i.type==="text"&&e(i)&&n.push(i.text)}return n.length>0?n.join(""):""}function mn(t){if(!t)return;let e=[];if(t.candidates?.[0].content?.parts)for(let n of t.candidates?.[0].content?.parts){let s=O(n);s.type==="functionCall"&&e.push(s.functionCall)}if(e.length>0)return e}function Gi(t){let e=[];if(t.candidates?.[0].content?.parts)for(let n of t.candidates?.[0].content?.parts){let s=O(n);s.type==="inlineData"&&e.push(s)}if(e.length>0)return e}var Vi=[b.RECITATION,b.SAFETY,b.BLOCKLIST,b.PROHIBITED_CONTENT,b.SPII,b.MALFORMED_FUNCTION_CALL,b.IMAGE_SAFETY,b.IMAGE_PROHIBITED_CONTENT,b.IMAGE_OTHER,b.NO_IMAGE,b.IMAGE_RECITATION,b.LANGUAGE,b.UNEXPECTED_TOOL_CALL,b.TOO_MANY_TOOL_CALLS,b.MISSING_THOUGHT_SIGNATURE,b.MALFORMED_RESPONSE];function En(t){return!!t.finishReason&&Vi.some(e=>e===t.finishReason)}function $(t){let e="";if((!t.candidates||t.candidates.length===0)&&t.promptFeedback)e+="Response was blocked",t.promptFeedback?.blockReason&&(e+=` due to ${t.promptFeedback.blockReason}`),t.promptFeedback?.blockReasonMessage&&(e+=`: ${t.promptFeedback.blockReasonMessage}`);else if(t.candidates?.[0]){let n=t.candidates[0];En(n)&&(e+=`Candidate was blocked due to ${n.finishReason}`,n.finishMessage&&(e+=`: ${n.finishMessage}`))}return e}function pt(t){if(t!=null){if(typeof t=="string")return{role:"system",parts:[{type:"text",text:t}]};if(t.type==="text"||"text"in t&&typeof t.text=="string")return{role:"system",parts:[L(O(t))]};if(t.parts){let e=t.parts.map(n=>L(O(n)));return t.role?{...t,parts:e}:{role:"system",parts:e}}}}function q(t){let e=[];if(typeof t=="string")e=[{type:"text",text:t}];else for(let n of t)typeof n=="string"?e.push({type:"text",text:n}):e.push(L(O(n)));return Wi(e)}function Wi(t){let e={role:"user",parts:[]},n=!1,s=!1;for(let i of t)i.type==="functionResponse"||"functionResponse"in i?s=!0:n=!0,e.parts.push(i);if(n&&s)throw new d(u.INVALID_CONTENT,"Within a single message, FunctionResponse cannot be mixed with other type of Part in the request for sending chat message.");if(!n&&!s)throw new d(u.INVALID_CONTENT,"No Content is provided for sending chat message.");return e}function Ze(t){let e;if(t.contents){let n=t;e={...n,contents:n.contents.map(s=>({...s,parts:s.parts?s.parts.map(O):[]}))}}else e={contents:[q(t)]};return t.systemInstruction&&(e.systemInstruction=pt(t.systemInstruction)),e}function ji(t){return t.parts&&Array.isArray(t.parts)?{...t,parts:t.parts.map(gt)}:t}function gt(t){let e;if("type"in t){let{type:n,...s}=t;e=s}else e=t;return e.functionResponse&&(e={...e,functionResponse:ji(e.functionResponse)}),e}function mt(t){return t.parts?{...t,parts:t.parts.map(gt)}:t}function _n(t){return t==null||typeof t=="string"?t:"parts"in t&&Array.isArray(t.parts)?mt(t):gt(t)}function bn(t){let e={...t};return e.contents&&(e.contents=e.contents.map(mt)),e.systemInstruction&&(e.systemInstruction=_n(e.systemInstruction)),e}function zi(t){let e={...t};return e.contents&&(e.contents=e.contents.map(mt)),e.systemInstruction&&(e.systemInstruction=_n(e.systemInstruction)),e}function yn(t){if(t.safetySettings?.forEach(e=>{if(e.method)throw new d(u.UNSUPPORTED,"SafetySetting.method is not supported in the the Gemini Developer API. Please remove this property.")}),t.generationConfig?.topK){let e=Math.round(t.generationConfig.topK);e!==t.generationConfig.topK&&(E.warn("topK in GenerationConfig has been rounded to the nearest integer to match the format for requests to the Gemini Developer API."),t.generationConfig.topK=e)}return t}function Et(t){return{candidates:t.candidates?Yi(t.candidates):void 0,promptFeedback:t.promptFeedback?qi(t.promptFeedback):void 0,usageMetadata:t.usageMetadata}}function Ki(t,e){return{generateContentRequest:{model:e,...t}}}function Yi(t){let e=[],n;return e&&t.forEach(s=>{let i;if(s.citationMetadata&&(i={citations:s.citationMetadata.citationSources}),s.safetyRatings&&(n=s.safetyRatings.map(o=>({...o,severity:o.severity??pn.HARM_SEVERITY_UNSUPPORTED,probabilityScore:o.probabilityScore??0,severityScore:o.severityScore??0}))),s.content?.parts?.some(o=>"videoMetadata"in o&&o.videoMetadata))throw new d(u.UNSUPPORTED,"Part.videoMetadata is not supported in the Gemini Developer API. Please remove this property.");let r={index:s.index,content:s.content,finishReason:s.finishReason,finishMessage:s.finishMessage,safetyRatings:n,citationMetadata:i,groundingMetadata:s.groundingMetadata,urlContextMetadata:s.urlContextMetadata};e.push(r)}),e}function qi(t){let e=[];return(t.safetyRatings??[]).forEach(s=>{e.push({category:s.category,probability:s.probability,severity:s.severity??pn.HARM_SEVERITY_UNSUPPORTED,probabilityScore:s.probabilityScore??0,severityScore:s.severityScore??0,blocked:s.blocked})}),{blockReason:t.blockReason,safetyRatings:e,blockReasonMessage:t.blockReasonMessage}}var un=/^data\: (.*)(?:\n\n|\r\r|\r\n\r\n)/;async function Ji(t,e,n){let s=t.body.pipeThrough(new TextDecoderStream("utf8",{fatal:!0})),i=er(s),[r,o]=i.tee(),{response:a,firstValue:c}=await Xi(o,e,n);return{stream:Zi(r,e,n),response:a,firstValue:c}}async function Xi(t,e,n){let[s,i]=t.tee(),r=s.getReader(),{value:o}=await r.read();return{firstValue:o,response:Qi(i,e,n)}}async function Qi(t,e,n){let s=[],i=t.getReader();for(;;){let{done:r,value:o}=await i.read();if(r){let a=tr(s);return e.backend.backendType===N.GOOGLE_AI&&(a=Et(a)),be(a,n)}s.push(o)}}async function*Zi(t,e,n){let s=t.getReader();for(;;){let{value:i,done:r}=await s.read();if(r)break;let o;e.backend.backendType===N.GOOGLE_AI?o=be(Et(i),n):o=be(i,n);let a=o.candidates?.[0];!a?.content?.parts&&!a?.finishReason&&!a?.citationMetadata&&!a?.urlContextMetadata||(yield o)}}function er(t){let e=t.getReader();return new ReadableStream({start(s){let i="";return r();function r(){return e.read().then(({value:o,done:a})=>{if(a){if(i.trim()){s.error(new d(u.PARSE_FAILED,"Failed to parse stream"));return}s.close();return}i+=o;let c=i.match(un),l;for(;c;){try{l=JSON.parse(c[1])}catch{s.error(new d(u.PARSE_FAILED,`Error parsing JSON response: "${c[1]}`));return}s.enqueue(l),i=i.substring(c[0].length),c=i.match(un)}return r()})}}})}function tr(t){let n={promptFeedback:t[t.length-1]?.promptFeedback};for(let s of t)if(s.candidates)for(let i of s.candidates){let r=i.index||0;n.candidates||(n.candidates=[]),n.candidates[r]||(n.candidates[r]={index:i.index}),n.candidates[r].citationMetadata=i.citationMetadata,n.candidates[r].finishReason=i.finishReason,n.candidates[r].finishMessage=i.finishMessage,n.candidates[r].safetyRatings=i.safetyRatings,n.candidates[r].groundingMetadata=i.groundingMetadata;let o=i.urlContextMetadata;if(typeof o=="object"&&o!==null&&Object.keys(o).length>0&&(n.candidates[r].urlContextMetadata=o),i.content){if(!i.content.parts)continue;n.candidates[r].content||(n.candidates[r].content={role:i.content.role||"user",parts:[]});for(let a of i.content.parts){if("text"in a&&a.text==="")continue;if(Object.keys(a).length===0)throw new d(u.INVALID_CONTENT,"Part should have at least one property, but there are none. This is likely caused by a malformed response from the backend.");let c=O({...a});Object.keys(c).length>0&&n.candidates[r].content.parts.push(c)}}}return n}var nr=[u.FETCH_ERROR,u.ERROR,u.API_NOT_ENABLED];async function wn(t,e,n,s){if(!e)return{response:await s(),inferenceSource:R.IN_CLOUD};switch(e.mode){case y.ONLY_ON_DEVICE:if(await e.isAvailable(t))return{response:await n(),inferenceSource:R.ON_DEVICE};throw new d(u.UNSUPPORTED,"Inference mode is ONLY_ON_DEVICE, but an on-device model is not available.");case y.ONLY_IN_CLOUD:return{response:await s(),inferenceSource:R.IN_CLOUD};case y.PREFER_IN_CLOUD:try{return{response:await s(),inferenceSource:R.IN_CLOUD}}catch(i){if(i instanceof d&&nr.includes(i.code)&&await e.isAvailable(t))return{response:await n(),inferenceSource:R.ON_DEVICE};throw i}case y.PREFER_ON_DEVICE:return await e.isAvailable(t)?{response:await n(),inferenceSource:R.ON_DEVICE}:{response:await s(),inferenceSource:R.IN_CLOUD};default:throw new d(u.ERROR,`Unexpected infererence mode: ${e.mode}`)}}async function sr(t,e,n,s){return n=bn(n),t.backend.backendType===N.GOOGLE_AI&&(n=yn(n)),ht({task:"streamGenerateContent",model:e,apiSettings:t,stream:!0,singleRequestOptions:s},JSON.stringify(n))}async function Sn(t,e,n,s,i){let r=await wn(n,s,()=>s.generateContentStream(n),()=>sr(t,e,n,i));return Ji(r.response,t,r.inferenceSource)}async function ir(t,e,n,s){return n=bn(n),t.backend.backendType===N.GOOGLE_AI&&(n=yn(n)),ht({model:e,task:"generateContent",apiSettings:t,stream:!1,singleRequestOptions:s},JSON.stringify(n))}async function An(t,e,n,s,i){let r=await wn(n,s,()=>s.generateContent(n),()=>ir(t,e,n,i)),o=await rr(r.response,t);return{response:be(o,r.inferenceSource)}}async function rr(t,e){let n=await t.json();return e.backend.backendType===N.GOOGLE_AI?Et(n):n}var dn="SILENT_ERROR",fn=10,it=class{constructor(e,n,s){this.params=n,this.requestOptions=s,this._history=[],this._sendPromise=Promise.resolve(),this._apiSettings=e}async getHistory(){return await this._sendPromise,L(this._history).map(e=>({...e,parts:e.parts?e.parts.map(O):[]}))}async _sendMessage(e,n){let s={};await this._sendPromise;let i=[];return this._sendPromise=this._sendPromise.then(async()=>{let r,o=0,a=this.requestOptions?.maxSequentialFunctionCalls??fn;do{let c;if(r){o++;let h=await this._callFunctionsAsNeeded(r);c=q(h)}else c=q(e);let l=this._formatRequest(c,[...i]);i.push(c);let f=await this._callGenerateContent(l,n);if(f)if(s=f,r=this._getCallableFunctionCalls(f.response),f.response.candidates&&f.response.candidates.length>0){let h={parts:f.response.candidates?.[0].content.parts||[],role:f.response.candidates?.[0].content.role||"model"};i.push(L(h))}else{let h=$(f.response);h&&E.warn(`sendMessage() was unsuccessful. ${h}. Inspect response object for details.`)}else r=void 0}while(r&&o<a);r&&o>=a&&E.warn(`Automatic function calling exceeded the limit of ${a} function calls. Returning last model response.`)}),await this._sendPromise,this._history=this._history.concat(i),s}async _sendMessageStream(e,n){await this._sendPromise;let s=[],r=(async()=>{let o,a=0,c=this.requestOptions?.maxSequentialFunctionCalls??fn,l;do{let f;if(o){a++;let m=await this._callFunctionsAsNeeded(o);f=q(m)}else f=q(e);let h=this._formatRequest(f,[...s]);if(s.push(f),l=await this._callGenerateContentStream(h,n),o=this._getCallableFunctionCalls(l.firstValue),o&&l.firstValue&&l.firstValue.candidates&&l.firstValue.candidates.length>0){let m={...l.firstValue.candidates[0].content};m.role||(m.role="model"),s.push(m)}}while(o&&a<c);return o&&a>=c&&E.warn(`Automatic function calling exceeded the limit of ${c} function calls. Returning last model response.`),{stream:l.stream,response:l.response}})();return this._sendPromise=this._sendPromise.then(async()=>r).catch(o=>{throw new Error(dn)}).then(o=>o.response).then(o=>{if(o.candidates&&o.candidates.length>0){this._history=this._history.concat(s);let a={...o.candidates[0].content};a.role||(a.role="model"),this._history.push(L(a))}else{let a=$(o);a&&E.warn(`sendMessageStream() was unsuccessful. ${a}. Inspect response object for details.`)}}).catch(o=>{o.message!==dn&&o.name!=="AbortError"&&E.error(o)}),r}_getCallableFunctionCalls(e){let n=this.params?.tools?.find(i=>i.functionDeclarations);if(!n?.functionDeclarations)return;let s=mn(e);if(s){for(let i of s)if(!n.functionDeclarations?.some(o=>o.name===i.name&&typeof o.functionReference=="function"))return;return s}}async _callFunctionsAsNeeded(e){let n=[],s=[],i=this.params?.tools?.find(r=>r.functionDeclarations);if(i&&i.functionDeclarations){for(let o of e){let a=i.functionDeclarations.find(c=>c.name===o.name);if(a?.functionReference){let c=Promise.resolve(a.functionReference(o.args)).catch(l=>{let f=new d(u.ERROR,`Error in user-defined function "${a.name}": ${l.message}`);throw f.stack=l.stack,f});n.push({name:o.name,id:o.id,results:c}),s.push(c)}}await Promise.all(s);let r=[];for(let{name:o,id:a,results:c}of n){let l={name:o,response:await c};a&&(l.id=a),r.push({type:"functionResponse",functionResponse:l})}return r}else throw new d(u.REQUEST_ERROR,'No function declarations were provided in "tools".')}};var or=["text","inlineData","functionCall","functionResponse","thought","thoughtSignature"],ar={user:["text","inlineData","functionResponse"],function:["functionResponse"],model:["text","functionCall","thought","thoughtSignature"],system:["text"]},hn={user:["model"],function:["model"],model:["user","function"],system:[]};function cr(t){let e=null;for(let n of t){let{role:s,parts:i}=n;if(!e&&s!=="user")throw new d(u.INVALID_CONTENT,`First Content should be with role 'user', got ${s}`);if(!cn.includes(s))throw new d(u.INVALID_CONTENT,`Each item should include role field. Got ${s} but valid roles are: ${JSON.stringify(cn)}`);if(!Array.isArray(i))throw new d(u.INVALID_CONTENT,"Content should have 'parts' property with an array of Parts");if(i.length===0)throw new d(u.INVALID_CONTENT,"Each Content should have at least one part");let r={text:0,inlineData:0,functionCall:0,functionResponse:0,thought:0,thoughtSignature:0,fileData:0,executableCode:0,codeExecutionResult:0};for(let a of i){if(a.type)r[a.type]+=1;else for(let c of["text","inlineData","functionCall","functionResponse","fileData","executableCode","codeExecutionResult"])c in a&&(r[c]+=1);"thought"in a&&a.thought&&(r.thought+=1),"thoughtSignature"in a&&a.thoughtSignature&&(r.thoughtSignature+=1)}let o=ar[s];for(let a of or)if(!o.includes(a)&&r[a]>0)throw new d(u.INVALID_CONTENT,`Content with role '${s}' can't contain '${a}' part`);if(e&&!hn[s].includes(e.role))throw new d(u.INVALID_CONTENT,`Content with role '${s}' can't follow '${e.role}'. Valid previous roles: ${JSON.stringify(hn)}`);e=n}}var rt=class extends it{constructor(e,n,s,i,r){super(e,i,r),this.model=n,this.chromeAdapter=s,this.params=i,this.requestOptions=r,i?.history&&(cr(i.history),this._history=L(i.history)),this.params?.systemInstruction!=null&&(this.params={...this.params,systemInstruction:pt(this.params.systemInstruction)})}_formatRequest(e,n){return{safetySettings:this.params?.safetySettings,generationConfig:this.params?.generationConfig,tools:this.params?.tools,toolConfig:this.params?.toolConfig,systemInstruction:this.params?.systemInstruction,contents:[...this._history,...n,e]}}_callGenerateContent(e,n){return An(this._apiSettings,this.model,e,this.chromeAdapter,{...this.requestOptions,...n})}_callGenerateContentStream(e,n){return Sn(this._apiSettings,this.model,e,this.chromeAdapter,{...this.requestOptions,...n})}async sendMessage(e,n){return this._sendMessage(e,n)}async sendMessageStream(e,n){return this._sendMessageStream(e,n)}};async function lr(t,e,n,s){n=zi(n);let i="";if(t.backend.backendType===N.GOOGLE_AI){let o=Ki(n,e);i=JSON.stringify(o)}else i=JSON.stringify(n);return(await ht({model:e,task:"countTokens",apiSettings:t,stream:!1,singleRequestOptions:s},i)).json()}async function ur(t,e,n,s,i){if(s?.mode===y.ONLY_ON_DEVICE)throw new d(u.UNSUPPORTED,"countTokens() is not supported for on-device models.");return lr(t,e,n,i)}var ot=class extends nt{constructor(e,n,s,i){super(e,n.model),this.chromeAdapter=i,this.generationConfig=n.generationConfig||{},dr(this.generationConfig),this.safetySettings=n.safetySettings||[],this.tools=n.tools,this.toolConfig=n.toolConfig,this.systemInstruction=pt(n.systemInstruction),this.requestOptions=s||{}}async initializeDeviceModel(e){if(!this.chromeAdapter||this.chromeAdapter.mode===y.ONLY_IN_CLOUD)return;if(await this.chromeAdapter.downloadIfAvailable(e)===k.UNAVAILABLE){let s=new d(u.API_NOT_ENABLED,"Local LanguageModel API not available in this environment.");if(this.chromeAdapter.mode===y.ONLY_ON_DEVICE)throw s;E.debug(s.message)}await this.chromeAdapter.downloadPromise}async generateContent(e,n){let s=Ze(e);return An(this._apiSettings,this.model,{generationConfig:this.generationConfig,safetySettings:this.safetySettings,tools:this.tools,toolConfig:this.toolConfig,systemInstruction:this.systemInstruction,...s},this.chromeAdapter,{...this.requestOptions,...n})}async generateContentStream(e,n){let s=Ze(e),{stream:i,response:r}=await Sn(this._apiSettings,this.model,{generationConfig:this.generationConfig,safetySettings:this.safetySettings,tools:this.tools,toolConfig:this.toolConfig,systemInstruction:this.systemInstruction,...s},this.chromeAdapter,{...this.requestOptions,...n});return{stream:i,response:r}}startChat(e){return new rt(this._apiSettings,this.model,this.chromeAdapter,{tools:this.tools,toolConfig:this.toolConfig,systemInstruction:this.systemInstruction,generationConfig:this.generationConfig,safetySettings:this.safetySettings,...e},this.requestOptions)}async countTokens(e,n){let s=Ze(e);return ur(this._apiSettings,this.model,s,this.chromeAdapter,{...this.requestOptions,...n})}};function dr(t){if(t.thinkingConfig?.thinkingBudget!=null&&t.thinkingConfig?.thinkingLevel)throw new d(u.UNSUPPORTED,"Cannot set both thinkingBudget and thinkingLevel in a config.");if(t.responseSchema!=null&&t.responseJsonSchema!=null)throw new d(u.UNSUPPORTED,"Cannot set both responseSchema and responseJsonSchema in a config.");if((t.responseSchema!=null||t.responseJsonSchema!=null)&&t.responseMimeType!=="application/json"&&t.responseMimeType!=="text/x.enum")throw new d(u.UNSUPPORTED,'responseMimeType must be set to "application/json" or "text/x.enum" if responseSchema or responseJsonSchema are set.')}var A=class{constructor(e){if(!e.type&&!e.anyOf)throw new d(u.INVALID_SCHEMA,"A schema must have either a 'type' or an 'anyOf' array of sub-schemas.");for(let n in e)this[n]=e[n];this.type=e.type,this.format=e.hasOwnProperty("format")?e.format:void 0,this.nullable=e.hasOwnProperty("nullable")?!!e.nullable:!1}toJSON(){let e={type:this.type};for(let n in this)this.hasOwnProperty(n)&&this[n]!==void 0&&(n!=="required"||this.type===H.OBJECT)&&(e[n]=this[n]);return e}static array(e){return new ut(e,e.items)}static object(e){return new dt(e,e.properties,e.optionalProperties)}static string(e){return new ye(e)}static enumString(e){return new ye(e,e.enum)}static integer(e){return new at(e)}static number(e){return new ct(e)}static boolean(e){return new lt(e)}static anyOf(e){return new ft(e)}},at=class extends A{constructor(e){super({type:H.INTEGER,...e})}},ct=class extends A{constructor(e){super({type:H.NUMBER,...e})}},lt=class extends A{constructor(e){super({type:H.BOOLEAN,...e})}},ye=class extends A{constructor(e,n){super({type:H.STRING,...e}),this.enum=n}toJSON(){let e=super.toJSON();return this.enum&&(e.enum=this.enum),e}},ut=class extends A{constructor(e,n){super({type:H.ARRAY,...e}),this.items=n}toJSON(){let e=super.toJSON();return e.items=this.items.toJSON(),e}},dt=class extends A{constructor(e,n,s=[]){super({type:H.OBJECT,...e}),this.properties=n,this.optionalProperties=s}toJSON(){let e=super.toJSON();e.properties={...this.properties};let n=[];if(this.optionalProperties){for(let s of this.optionalProperties)if(!this.properties.hasOwnProperty(s))throw new d(u.INVALID_SCHEMA,`Property "${s}" specified in "optionalProperties" does not exist.`)}for(let s in this.properties)this.properties.hasOwnProperty(s)&&(e.properties[s]=this.properties[s].toJSON(),this.optionalProperties.includes(s)||n.push(s));return n.length>0&&(e.required=n),delete e.optionalProperties,e}},ft=class extends A{constructor(e){if(e.anyOf.length===0)throw new d(u.INVALID_SCHEMA,"The 'anyOf' array must not be empty.");super({...e,type:void 0}),this.anyOf=e.anyOf}toJSON(){let e=super.toJSON();return this.anyOf&&Array.isArray(this.anyOf)&&(e.anyOf=this.anyOf.map(n=>n.toJSON())),e}};var fr="audio-processor",qr=`
+  class AudioProcessor extends AudioWorkletProcessor {
+    constructor(options) {
+      super();
+      this.targetSampleRate = options.processorOptions.targetSampleRate;
+      // 'sampleRate' is a global variable available inside the AudioWorkletGlobalScope,
+      // representing the native sample rate of the AudioContext.
+      this.inputSampleRate = sampleRate;
+    }
+
+    /**
+     * This method is called by the browser's audio engine for each block of audio data.
+     * Input is a single input, with a single channel (input[0][0]).
+     */
+    process(inputs) {
+      const input = inputs[0];
+      if (input && input.length > 0 && input[0].length > 0) {
+        const pcmData = input[0]; // Float32Array of raw audio samples.
+        
+        // Simple linear interpolation for resampling.
+        const resampled = new Float32Array(Math.round(pcmData.length * this.targetSampleRate / this.inputSampleRate));
+        const ratio = pcmData.length / resampled.length;
+        for (let i = 0; i < resampled.length; i++) {
+          resampled[i] = pcmData[Math.floor(i * ratio)];
+        }
+
+        // Convert Float32 (-1, 1) samples to Int16 (-32768, 32767)
+        const resampledInt16 = new Int16Array(resampled.length);
+        for (let i = 0; i < resampled.length; i++) {
+          const sample = Math.max(-1, Math.min(1, resampled[i]));
+          if (sample < 0) {
+            resampledInt16[i] = sample * 32768;
+          } else {
+            resampledInt16[i] = sample * 32767;
+          }
+        }
+        
+        this.port.postMessage(resampledInt16);
+      }
+      // Return true to keep the processor alive and processing the next audio block.
+      return true;
+    }
+  }
+
+  // Register the processor with a name that can be used to instantiate it from the main thread.
+  registerProcessor('${fr}', AudioProcessor);
+`;function Tn(t=ie(),e){t=ee(t);let n=G(t,W),s=e?.backend??new B,i=Li(s),r=n.getImmediate({identifier:i}),o=r.options;if(o){let a=e?.useLimitedUseAppCheckTokens,c=!!o.useLimitedUseAppCheckTokens;if(a!=null&&!!a!==c)throw new d(u.ALREADY_INITIALIZED,`getAI() has already been called for app "${t.name}" and this backend with useLimitedUseAppCheckTokens: ${c}. This option cannot be changed after the AI instance has been initialized. Pass the desired options to the first getAI() call for this app and backend, or omit useLimitedUseAppCheckTokens to reuse the existing instance.`);return r}return r.options={useLimitedUseAppCheckTokens:e?.useLimitedUseAppCheckTokens??!1},r}var hr=["mode","onDeviceParams","inCloudParams"];function Cn(t,e,n){let s=e,i;if(s.mode){for(let a of Object.keys(e))hr.includes(a)||E.warn(`When a hybrid inference mode is specified (mode is currently set to ${s.mode}), "${a}" cannot be configured at the top level. Configuration for in-cloud and on-device must be done separately in inCloudParams and onDeviceParams. Configuration values set outside of inCloudParams and onDeviceParams will be ignored.`);i=s.inCloudParams||{model:Ni}}else i=e;if(!i.model)throw new d(u.NO_MODEL,"Must provide a model name. Example: getGenerativeModel({ model: 'my-model-name' })");let r=t.chromeAdapterFactory?.(s.mode,typeof window>"u"?void 0:window,s.onDeviceParams),o=new ot(t,i,n,r);return o._apiSettings.inferenceMode=s.mode,o}function pr(){M(new w(W,xi,"PUBLIC").setMultipleInstances(!0)),C(on,et),C(on,et,"esm2020")}pr();window.FB={initializeApp:Fe,initializeAppCheck:rn,CustomProvider:de,ReCaptchaEnterpriseProvider:ue,ReCaptchaV3Provider:le,getAI:Tn,getGenerativeModel:Cn,GoogleAIBackend:B,InferenceMode:y,InferenceSource:R,Schema:A};})();
+/*! Bundled license information:
+
+@firebase/util/dist/index.esm.js:
+@firebase/util/dist/index.esm.js:
+@firebase/util/dist/index.esm.js:
+@firebase/util/dist/index.esm.js:
+@firebase/util/dist/index.esm.js:
+@firebase/util/dist/index.esm.js:
+@firebase/util/dist/index.esm.js:
+@firebase/util/dist/index.esm.js:
+@firebase/util/dist/index.esm.js:
+@firebase/util/dist/index.esm.js:
+@firebase/logger/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2021 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2021 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+@firebase/ai/dist/esm/index.esm.js:
+@firebase/ai/dist/esm/index.esm.js:
+@firebase/ai/dist/esm/index.esm.js:
+@firebase/ai/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/component/dist/esm/index.esm.js:
+@firebase/app/dist/esm/index.esm.js:
+@firebase/app/dist/esm/index.esm.js:
+@firebase/app/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/app/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2023 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/app/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2021 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+firebase/app/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/app-check/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2021 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/app-check/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2021 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/ai/dist/esm/index.esm.js:
+@firebase/ai/dist/esm/index.esm.js:
+@firebase/ai/dist/esm/index.esm.js:
+@firebase/ai/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2024 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/ai/dist/esm/index.esm.js:
+@firebase/ai/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2024 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/ai/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2024 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/ai/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2026 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2024 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/ai/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2026 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+*/
+</script>
+<script>
+"use strict";
+// ============ Utilities ============
+const $=s=>document.querySelector(s);
+function el(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem('puente-'+k));localStorage.setItem('puente-'+k,JSON.stringify(v))}catch(e){return null}}
+function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+
+// ============ Settings / languages ============
+let S=Object.assign({goal:null,level:'A1',route:'prefer_on_device',rate:0.9,stats:{dev:0,cloud:0,talk:0,write:0,lesson:0,explain:0},saved:[],streak:{last:'',n:0}},store('settings')||{});
+function save(){store('settings',S)}
+let T='en',N='es';
+function setLang(){T=S.goal==='es'?'es':'en';N=T==='en'?'es':'en';document.documentElement.lang=N}
+setLang();
+const I=(es,en)=>N==='es'?es:en;
+const LNAME={en:'English',es:'Spanish'};
+const LEVELS=[['A1',I('Principiante','Beginner')],['A2',I('Básico','Elementary')],['B1',I('Intermedio','Intermediate')]];
+
+// ============ Hybrid AI (Firebase AI Logic) ============
+const AI={ready:false,error:null,models:{},deviceStatus:'unknown',downloading:false};
+const MODES={prefer_on_device:'PREFER_ON_DEVICE',only_on_device:'ONLY_ON_DEVICE',only_in_cloud:'ONLY_IN_CLOUD'};
+function initAI(){
+  if(window.__MOCK_AI){AI.ready=true;return}
+  if(!window.FB){AI.error='Firebase SDK missing';return}
+  if(!FIREBASE_CONFIG){AI.error='not_configured';return}
+  try{
+    const app=FB.initializeApp(FIREBASE_CONFIG);
+    if(APPCHECK_DEBUG_TOKEN)self.FIREBASE_APPCHECK_DEBUG_TOKEN=APPCHECK_DEBUG_TOKEN;
+    const provider=RECAPTCHA_V3_SITE_KEY?new FB.ReCaptchaV3Provider(RECAPTCHA_V3_SITE_KEY):RECAPTCHA_ENTERPRISE_SITE_KEY?new FB.ReCaptchaEnterpriseProvider(RECAPTCHA_ENTERPRISE_SITE_KEY):new FB.CustomProvider({getToken:async()=>{throw new Error('No App Check provider configured')}});
+    FB.initializeAppCheck(app,{provider,isTokenAutoRefreshEnabled:true});
+    AI.ai=FB.getAI(app,{backend:new FB.GoogleAIBackend()});
+    AI.ready=true;
+  }catch(e){AI.error=String(e&&e.message||e)}
+}
+const LANGS={expectedInputs:[{type:'text',languages:['en','es']}],expectedOutputs:[{type:'text',languages:['en','es']}]};
+function getModel(feature,schema,route){
+  const key=feature+'|'+route;if(AI.models[key])return AI.models[key];
+  const m=FB.getGenerativeModel(AI.ai,{mode:FB.InferenceMode[MODES[route]],
+    onDeviceParams:{createOptions:LANGS,promptOptions:{responseConstraint:schema}},
+    inCloudParams:{model:CLOUD_MODEL,generationConfig:{responseMimeType:'application/json',temperature:0.6}}});
+  return AI.models[key]=m;
+}
+async function checkDevice(){
+  try{if(!('LanguageModel' in self)){AI.deviceStatus='unavailable';return}
+    AI.deviceStatus=await LanguageModel.availability(LANGS)}catch(e){AI.deviceStatus='unavailable'}
+}
+function prepareDevice(){ // must run on a user gesture
+  if(window.__MOCK_AI||!AI.ready||AI.downloading||AI.deviceStatus==='available'||AI.deviceStatus==='unavailable')return;
+  try{const m=getModel('warmup',{type:'object',properties:{ok:{type:'string'}}},S.route==='only_in_cloud'?'prefer_on_device':S.route);
+    AI.downloading=true;renderStatus();
+    Promise.resolve(m.initializeDeviceModel(p=>{AI.progress=Math.round((p&&p.loaded!=null?p.loaded:p)*100);renderStatus()})).then(()=>checkDevice()).finally(()=>{AI.downloading=false;renderStatus()})}catch(e){AI.downloading=false}
+}
+function parseJSON(t){t=String(t||'').trim().replace(/^```(json)?/i,'').replace(/```$/,'').trim();const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a)t=t.slice(a,b+1);return JSON.parse(t)}
+async function ask(feature,prompt,schema,routeOverride){
+  const route=routeOverride||S.route;const t0=performance.now();
+  if(window.__MOCK_AI){const r=await window.__MOCK_AI(feature,prompt,route);return finish(r.data,r.source,t0)}
+  if(!AI.ready)throw new Error(AI.error||'AI not ready');
+  const model=getModel(feature,schema,route);
+  const res=await Promise.race([model.generateContent(prompt),new Promise((_,rej)=>setTimeout(()=>rej(new Error(I('La IA tardó demasiado. Revise su conexión e intente de nuevo.','The AI took too long. Check your connection and try again.'))),45000))]);
+  const resp=res.response;const src=resp.inferenceSource||'in_cloud';
+  return finish(parseJSON(resp.text()),src,t0);
+  function finish(data,src,t0){const on=src==='on_device';S.stats[on?'dev':'cloud']++;save();return{data,source:on?'device':'cloud',ms:Math.round(performance.now()-t0)}}
+}
+function srcBadge(r){return r.source==='device'?el('span',{class:'badge dev',title:I('La IA corrió en este dispositivo; el texto no salió de aquí.','AI ran on this device; the text never left it.')},'🔒 '+I('En este dispositivo','On this device')+' · '+r.ms+' ms'):el('span',{class:'badge cloud',title:I('La IA corrió en la nube de Gemini.','AI ran in the Gemini cloud.')},'☁️ '+I('Nube','Cloud')+' · '+r.ms+' ms')}
+function aiErrorBox(e){const msg=String(e&&e.message||e);
+  if(/not_configured|not ready/i.test(msg))return el('div',{class:'notice'},I('La IA todavía no está conectada a Firebase. Las lecciones sin conexión siguen disponibles.','AI is not connected to Firebase yet. Offline lessons are still available.'));
+  if(/only_on_device|not available in this environment|API_NOT_ENABLED|unavailable/i.test(msg))return el('div',{class:'notice'},I('El modo "Solo en este dispositivo" no está disponible aquí (requiere Chrome de computadora con Gemini Nano). Cambie a "Híbrido" en Ajustes.','"On this device only" is not available here (needs desktop Chrome with Gemini Nano). Switch to "Hybrid" in Settings.'));
+  return el('div',{class:'notice'},I('No se pudo completar: ','Could not complete: ')+msg)}
+
+// ============ Speech (TTS + recognition) ============
+let voices=[];function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
+try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+function bestVoice(lang){const pref=lang==='en'?['en-us','en-gb','en']:['es-us','es-mx','es-419','es'];const out=[];for(const p of pref)for(const v of voices)if((v.lang||'').toLowerCase().replace('_','-').startsWith(p)&&!out.includes(v))out.push(v);
+  const sc=v=>/google/i.test(v.name)?5:/premium|enhanced|mejorad/i.test(v.name)?4:/^(ava|samantha|paulina|m[oó]nica|allison)/i.test(v.name)?2:/novelty|bells|whisper|zarvox|albert|fred|bahh|bubbles|cellos|organ|jester|trinoids|wobble/i.test(v.name)?-5:0;
+  return out.sort((a,b)=>sc(b)-sc(a))[0]||null}
+function speak(text,lang){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'es-US';const v=bestVoice(lang);if(v)try{u.voice=v}catch(e){}u.rate=S.rate;speechSynthesis.speak(u)}catch(e){}}
+function sayBtn(text,lang){return el('button',{class:'btn small ghost','aria-label':'Listen',onclick:()=>speak(text,lang||T)},'🔊')}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+function listen(lang,onText,onEnd){if(!SR){onEnd&&onEnd('unavailable');return null}let r;try{r=new SR()}catch(e){onEnd&&onEnd('unavailable');return null}
+  r.lang=lang==='en'?'en-US':'es-US';r.interimResults=true;r.continuous=false;
+  r.onresult=ev=>{let t='';for(const res of ev.results)t+=res[0].transcript;onText(t)};r.onerror=ev=>onEnd&&onEnd(ev.error);r.onend=()=>onEnd&&onEnd(null);
+  try{r.start()}catch(e){onEnd&&onEnd('unavailable')}return r}
+
+// ============ Content ============
+const SCEN=[
+  {id:'doctor',e:'🩺',es:'En el consultorio médico',en:'At the doctor’s office',role:'receptionist and then nurse at a family clinic',openEn:'Good morning! Do you have an appointment today?',openEs:'¡Buenos días! ¿Tiene cita para hoy?',private:true},
+  {id:'job',e:'💼',es:'Entrevista de trabajo',en:'Job interview',role:'friendly hiring manager interviewing the learner',openEn:'Thanks for coming in. Can you tell me a little about yourself?',openEs:'Gracias por venir. ¿Me puede hablar un poco de usted?'},
+  {id:'school',e:'🏫',es:'Reunión con la maestra',en:'Parent–teacher conference',role:'elementary school teacher meeting a parent',openEn:'Hi! Thank you for coming. Your child is doing well. Do you have any questions?',openEs:'¡Hola! Gracias por venir. Su hijo va muy bien. ¿Tiene alguna pregunta?'},
+  {id:'grocery',e:'🛒',es:'En el supermercado',en:'At the grocery store',role:'helpful grocery store employee',openEn:'Hi there! Can I help you find something?',openEs:'¡Hola! ¿Le ayudo a encontrar algo?'},
+  {id:'rent',e:'🏠',es:'Rentar un apartamento',en:'Renting an apartment',role:'apartment leasing agent',openEn:'Welcome! Are you looking for a one-bedroom or a two-bedroom apartment?',openEs:'¡Bienvenido! ¿Busca un apartamento de una o de dos recámaras?'},
+  {id:'bank',e:'🏦',es:'En el banco',en:'At the bank',role:'bank teller (never ask for real account numbers; use made-up examples)',openEn:'Good afternoon. How can I help you today?',openEs:'Buenas tardes. ¿En qué le puedo ayudar hoy?',private:true},
+  {id:'food',e:'🍽️',es:'En el restaurante',en:'At a restaurant',role:'restaurant server',openEn:'Hi, welcome! Are you ready to order, or do you need a few minutes?',openEs:'¡Hola, bienvenidos! ¿Ya saben qué van a pedir o necesitan unos minutos?'},
+  {id:'neighbor',e:'👋',es:'Charla con un vecino',en:'Small talk with a neighbor',role:'friendly new neighbor',openEn:'Hi! I just moved in next door. How long have you lived here?',openEs:'¡Hola! Me acabo de mudar al lado. ¿Cuánto tiempo lleva viviendo aquí?'}
+];
+const TOPICS=[['💼','Trabajo','Work'],['🩺','Salud','Health'],['🏫','Escuela','School'],['🛒','Compras','Shopping'],['🏠','Casa','Home'],['✈️','Viajes','Travel'],['🍲','Comida','Food'],['😊','Emociones','Feelings'],['🚌','Transporte','Transportation'],['📱','Tecnología','Technology']];
+// Offline lessons (used when AI is unavailable)
+// Offline content: works with no AI and no internet. Each line: [English, Spanish]
+const DIALOGS={
+ doctor:[[['Good morning! Do you have an appointment today?','¡Buenos días! ¿Tiene cita para hoy?'],['Yes, I have an appointment at ten.','Sí, tengo cita a las diez.']],
+  [['What is the reason for your visit?','¿Cuál es el motivo de su visita?'],['I have a sore throat and a fever.','Tengo dolor de garganta y fiebre.']],
+  [['How long have you felt sick?','¿Desde cuándo se siente mal?'],['Since Monday.','Desde el lunes.']],
+  [['Are you taking any medicine?','¿Está tomando alguna medicina?'],['No, I am not taking any medicine.','No, no estoy tomando ninguna medicina.']],
+  [['Please have a seat. The doctor will see you soon.','Por favor, tome asiento. El doctor lo atenderá pronto.'],['Thank you very much.','Muchas gracias.']]],
+ job:[[['Thanks for coming in. Can you tell me about yourself?','Gracias por venir. ¿Me puede hablar de usted?'],['Sure. I am a hard worker and I like to learn.','Claro. Soy muy trabajador y me gusta aprender.']],
+  [['What experience do you have?','¿Qué experiencia tiene?'],['I worked in a restaurant for three years.','Trabajé en un restaurante por tres años.']],
+  [['Can you work on weekends?','¿Puede trabajar los fines de semana?'],['Yes, I can work on Saturdays and Sundays.','Sí, puedo trabajar los sábados y domingos.']],
+  [['When can you start?','¿Cuándo puede empezar?'],['I can start next Monday.','Puedo empezar el próximo lunes.']],
+  [['Do you have any questions for me?','¿Tiene alguna pregunta para mí?'],['Yes. What is the schedule?','Sí. ¿Cuál es el horario?']]],
+ school:[[['Thank you for coming. Your child is doing well.','Gracias por venir. Su hijo va muy bien.'],['Thank you. How is my child doing in reading?','Gracias. ¿Cómo va mi hijo en lectura?']],
+  [['Reading is improving. Please read with your child every night.','La lectura está mejorando. Por favor, lea con su hijo todas las noches.'],['Okay. Can we read in both languages?','Está bien. ¿Podemos leer en los dos idiomas?']],
+  [['Yes, of course. Reading in both languages helps a lot.','Sí, claro. Leer en los dos idiomas ayuda mucho.'],['How can I help with homework?','¿Cómo puedo ayudar con la tarea?']],
+  [['Check the folder every day and sign the reading log.','Revise la carpeta todos los días y firme el registro de lectura.'],['I will do that. How can I contact you?','Lo haré. ¿Cómo me puedo comunicar con usted?']],
+  [['You can send me an email or a note.','Me puede mandar un correo o una nota.'],['Perfect. Thank you for your help.','Perfecto. Gracias por su ayuda.']]],
+ grocery:[[['Hi there! Can I help you find something?','¡Hola! ¿Le ayudo a encontrar algo?'],['Yes, please. Where is the rice?','Sí, por favor. ¿Dónde está el arroz?']],
+  [['It is in aisle five, next to the beans.','Está en el pasillo cinco, al lado de los frijoles.'],['Thank you. Do you have fresh tortillas?','Gracias. ¿Tienen tortillas frescas?']],
+  [['Yes, they are near the bakery.','Sí, están cerca de la panadería.'],['How much are the bananas?','¿Cuánto cuestan los plátanos?']],
+  [['They are fifty-nine cents a pound.','Cuestan cincuenta y nueve centavos la libra.'],['Great. Where can I pay?','Perfecto. ¿Dónde puedo pagar?']],
+  [['The registers are at the front of the store.','Las cajas están al frente de la tienda.'],['Thanks for your help!','¡Gracias por su ayuda!']]],
+ rent:[[['Welcome! Are you looking for a one-bedroom or a two-bedroom apartment?','¡Bienvenido! ¿Busca un apartamento de una o de dos recámaras?'],['I am looking for a two-bedroom apartment.','Busco un apartamento de dos recámaras.']],
+  [['The rent is twelve hundred dollars a month.','La renta es de mil doscientos dólares al mes.'],['Are water and electricity included?','¿Están incluidos el agua y la luz?']],
+  [['Water is included, but electricity is not.','El agua está incluida, pero la luz no.'],['Is there parking?','¿Hay estacionamiento?']],
+  [['Yes, every apartment has one parking space.','Sí, cada apartamento tiene un lugar de estacionamiento.'],['Can I see the apartment today?','¿Puedo ver el apartamento hoy?']],
+  [['Of course. Let’s go now.','Claro. Vamos ahora.'],['Great, thank you.','Muy bien, gracias.']]],
+ bank:[[['Good afternoon. How can I help you today?','Buenas tardes. ¿En qué le puedo ayudar hoy?'],['I would like to open a savings account.','Quisiera abrir una cuenta de ahorros.']],
+  [['Sure. Do you have a photo ID?','Claro. ¿Tiene una identificación con foto?'],['Yes, here is my ID.','Sí, aquí está mi identificación.']],
+  [['How much would you like to deposit today?','¿Cuánto quiere depositar hoy?'],['I would like to deposit one hundred dollars.','Quisiera depositar cien dólares.']],
+  [['Would you like a debit card too?','¿Quiere también una tarjeta de débito?'],['Yes, please. Is there a monthly fee?','Sí, por favor. ¿Hay un cargo mensual?']],
+  [['There is no fee if you keep at least three hundred dollars.','No hay cargo si mantiene por lo menos trescientos dólares.'],['Okay, thank you for explaining.','Está bien, gracias por explicarme.']]],
+ food:[[['Hi, welcome! Are you ready to order?','¡Hola, bienvenidos! ¿Ya están listos para pedir?'],['Yes. I would like the chicken soup, please.','Sí. Quisiera la sopa de pollo, por favor.']],
+  [['Would you like something to drink?','¿Quiere algo de tomar?'],['A glass of water, please.','Un vaso de agua, por favor.']],
+  [['Anything else?','¿Algo más?'],['No, that’s all for now.','No, es todo por ahora.']],
+  [['Here is your soup. Enjoy!','Aquí está su sopa. ¡Buen provecho!'],['Excuse me, can I have the check, please?','Disculpe, ¿me trae la cuenta, por favor?']],
+  [['Of course. You can pay here or at the counter.','Claro. Puede pagar aquí o en el mostrador.'],['I’ll pay here with my card.','Pago aquí con mi tarjeta.']]],
+ neighbor:[[['Hi! I just moved in next door.','¡Hola! Me acabo de mudar al lado.'],['Welcome to the neighborhood!','¡Bienvenido al vecindario!']],
+  [['Thank you! How long have you lived here?','¡Gracias! ¿Cuánto tiempo lleva viviendo aquí?'],['I have lived here for five years.','Vivo aquí desde hace cinco años.']],
+  [['Is there a park near here?','¿Hay un parque cerca de aquí?'],['Yes, there is a big park two blocks away.','Sí, hay un parque grande a dos cuadras.']],
+  [['Great! I have two kids.','¡Qué bien! Tengo dos hijos.'],['Me too. They can play together.','Yo también. Pueden jugar juntos.']],
+  [['It was nice to meet you.','Fue un gusto conocerlo.'],['Nice to meet you too. See you later!','Igualmente. ¡Hasta luego!']]]
+};
+// Lessons: [English word, Spanish word, English example, Spanish example]
+const LESSONS={
+ Work:[['schedule','el horario','What is my schedule this week?','¿Cuál es mi horario esta semana?'],['break','el descanso','Our lunch break is at noon.','Nuestro descanso para comer es al mediodía.'],['coworker','el compañero de trabajo','My coworker is very kind.','Mi compañero de trabajo es muy amable.'],['shift','el turno','I work the morning shift.','Trabajo el turno de la mañana.'],['paycheck','el cheque de pago','We get our paycheck on Friday.','Recibimos el cheque de pago el viernes.']],
+ Health:[['appointment','la cita','I have an appointment at three.','Tengo una cita a las tres.'],['fever','la fiebre','My son has a fever.','Mi hijo tiene fiebre.'],['medicine','la medicina','Take the medicine twice a day.','Tome la medicina dos veces al día.'],['health insurance','el seguro médico','Do you have health insurance?','¿Tiene seguro médico?'],['pharmacy','la farmacia','The pharmacy is open until nine.','La farmacia está abierta hasta las nueve.']],
+ School:[['homework','la tarea','My daughter has math homework.','Mi hija tiene tarea de matemáticas.'],['report card','la boleta de calificaciones','We got the report card today.','Hoy recibimos la boleta de calificaciones.'],['principal','el director','The principal is in the office.','El director está en la oficina.'],['field trip','la excursión','The field trip is on Friday.','La excursión es el viernes.'],['backpack','la mochila','Put the folder in your backpack.','Pon la carpeta en tu mochila.']],
+ Shopping:[['receipt','el recibo','Can I have the receipt, please?','¿Me da el recibo, por favor?'],['discount','el descuento','Is there a discount today?','¿Hay descuento hoy?'],['size','la talla','Do you have this in a larger size?','¿Tiene esto en una talla más grande?'],['cash','el efectivo','I will pay in cash.','Voy a pagar en efectivo.'],['to return','devolver','I want to return this shirt.','Quiero devolver esta camisa.']],
+ Home:[['rent','la renta','The rent is due on the first.','La renta se paga el día primero.'],['kitchen','la cocina','The kitchen is small but clean.','La cocina es pequeña pero limpia.'],['landlord','el dueño','I called the landlord about the heater.','Llamé al dueño por la calefacción.'],['bill','la factura','The electric bill came today.','Hoy llegó la factura de la luz.'],['neighbor','el vecino','Our neighbor is very friendly.','Nuestro vecino es muy amable.']],
+ Travel:[['ticket','el boleto','I need a round-trip ticket.','Necesito un boleto de ida y vuelta.'],['suitcase','la maleta','My suitcase is very heavy.','Mi maleta pesa mucho.'],['passport','el pasaporte','Don’t forget your passport.','No olvides tu pasaporte.'],['gate','la puerta de embarque','Our flight leaves from gate twelve.','Nuestro vuelo sale de la puerta doce.'],['delay','el retraso','There is a two-hour delay.','Hay un retraso de dos horas.']],
+ Food:[['breakfast','el desayuno','We eat breakfast at seven.','Desayunamos a las siete.'],['dinner','la cena','Dinner is ready!','¡La cena está lista!'],['spicy','picante','This salsa is very spicy.','Esta salsa es muy picante.'],['recipe','la receta','This is my grandmother’s recipe.','Esta es la receta de mi abuela.'],['to cook','cocinar','I like to cook on Sundays.','Me gusta cocinar los domingos.']],
+ Feelings:[['tired','cansado','I am tired after work.','Estoy cansado después del trabajo.'],['worried','preocupado','She is worried about the test.','Ella está preocupada por el examen.'],['proud','orgulloso','I am proud of my children.','Estoy orgulloso de mis hijos.'],['nervous','nervioso','I feel nervous before interviews.','Me siento nervioso antes de las entrevistas.'],['happy','contento','We are happy in our new home.','Estamos contentos en nuestra casa nueva.']],
+ Transportation:[['bus stop','la parada de autobús','The bus stop is on the corner.','La parada de autobús está en la esquina.'],['driver’s license','la licencia de manejo','I need to renew my driver’s license.','Necesito renovar mi licencia de manejo.'],['traffic','el tráfico','There is a lot of traffic today.','Hay mucho tráfico hoy.'],['gas station','la gasolinera','The gas station is next to the bank.','La gasolinera está al lado del banco.'],['to park','estacionar','You can’t park here.','No se puede estacionar aquí.']],
+ Technology:[['password','la contraseña','I forgot my password.','Olvidé mi contraseña.'],['charger','el cargador','Can I borrow your charger?','¿Me prestas tu cargador?'],['to download','descargar','Download the app from the website.','Descarga la aplicación del sitio web.'],['email','el correo electrónico','Send me an email.','Mándame un correo electrónico.'],['screen','la pantalla','The screen is broken.','La pantalla está rota.']]
+};
+// Writing tasks: [instruction in native language, model answer in target language]
+const WTASKS={
+ en:[['Escriba a su jefe: hoy está enfermo y no puede ir a trabajar.','Hi, I am sick today and I can’t come to work. I’m sorry.'],['Describa a su familia en dos oraciones.','I have a big family. I live with my spouse and two children.'],['¿Qué hizo el fin de semana pasado?','Last weekend I went to the park and cooked with my family.'],['Escriba una nota a la maestra: su hijo llegará tarde.','Hello, my son will be late today because he has a doctor’s appointment.'],['Pida una cita por mensaje.','Hello, I would like to make an appointment for next Tuesday, please.'],['Invite a un amigo a cenar el sábado.','Would you like to have dinner with us on Saturday?']],
+ es:[['Text a friend to invite them to dinner on Saturday.','¿Quieres cenar con nosotros el sábado?'],['Describe your house in two sentences.','Mi casa es pequeña y tiene dos recámaras. Me gusta mucho la cocina.'],['What did you do last weekend?','El fin de semana pasado fui al parque y cociné con mi familia.'],['Write a note to a neighbor: you will be away for a week.','Hola, voy a estar fuera una semana. ¿Puede recoger mi correo, por favor?'],['Tell your coworker you will be late.','Hola, voy a llegar tarde hoy. Llego a las diez.'],['Ask where the nearest pharmacy is.','Disculpe, ¿dónde está la farmacia más cercana?']]
+};
+const L2=pair=>pair[T==='en'?0:1], N2=pair=>pair[N==='en'?0:1];
+function normW(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(Boolean)}
+function similarity(a,b){const A=normW(a),B=normW(b);if(!B.length)return 0;let hit=0;const pool=A.slice();for(const w of B){const i=pool.indexOf(w);if(i>=0){hit++;pool.splice(i,1)}}return hit/Math.max(B.length,A.length*0.8)}
+function offlineLesson(topicEn){const ws=LESSONS[topicEn];const tw=w=>T==='en'?w[0]:w[1],nw=w=>N==='en'?w[0]:w[1];
+  const quiz=[0,2,4].map((k,qi)=>{const w=ws[k];const rest=ws.filter(x=>x!==w).map(nw);const others=[0,1,2].map(j=>rest[(qi+j)%rest.length]);const opts=[nw(w),...others];const rot=(k+qi)%4;const o=opts.slice(rot).concat(opts.slice(0,rot));
+    return{question:I('¿Qué significa “'+tw(w)+'”?','What does “'+tw(w)+'” mean?'),options:o,answer:o.indexOf(nw(w)),why:'“'+tw(w)+'” = '+nw(w)+'.'}});
+  return{title:I('Lección: ','Lesson: ')+tw(ws[0]).replace(/^(el|la) /,'')+', '+tw(ws[1]).replace(/^(el|la) /,'')+'…',words:ws.map(w=>({word:tw(w),meaning:nw(w),example:T==='en'?w[2]:w[3],example_translation:N==='en'?w[2]:w[3]})),quiz}}
+// ============ Prompts (single-turn so they can run on-device) ============
+const SAFE='Rules: be respectful and encouraging; content must be appropriate for adults in a classroom; never ask for or invent real personal data (names, addresses, account, ID or medical record numbers); this is language practice only, not medical, legal or financial advice.';
+const SCH={
+  talk:{type:'object',properties:{reply:{type:'string'},correction:{type:'string'},tip:{type:'string'}},required:['reply','correction','tip']},
+  write:{type:'object',properties:{corrected:{type:'string'},natural:{type:'string'},score:{type:'integer'},praise:{type:'string'},errors:{type:'array',items:{type:'object',properties:{original:{type:'string'},fix:{type:'string'},why:{type:'string'}},required:['original','fix','why']}}},required:['corrected','natural','score','praise','errors']},
+  lesson:{type:'object',properties:{title:{type:'string'},words:{type:'array',items:{type:'object',properties:{word:{type:'string'},meaning:{type:'string'},example:{type:'string'},example_translation:{type:'string'}},required:['word','meaning','example','example_translation']}},quiz:{type:'array',items:{type:'object',properties:{question:{type:'string'},options:{type:'array',items:{type:'string'}},answer:{type:'integer'},why:{type:'string'}},required:['question','options','answer','why']}}},required:['title','words','quiz']},
+  explain:{type:'object',properties:{translation:{type:'string'},summary:{type:'string'},phrases:{type:'array',items:{type:'object',properties:{phrase:{type:'string'},meaning:{type:'string'}},required:['phrase','meaning']}},reply:{type:'string'}},required:['translation','summary','phrases','reply']}
+};
+function pTalk(sc,hist,msg){return `You are a ${sc.role} in a role-play for language practice. The learner is an adult practicing ${LNAME[T]} at CEFR level ${S.level}. Their native language is ${LNAME[N]}. Scenario: ${sc.en}. ${SAFE}
+Conversation so far:
+${hist.map(h=>(h.me?'Learner: ':'You: ')+h.t).join('\n')}
+Learner: ${msg}
+Respond ONLY with JSON: {"reply": your next line in ${LNAME[T]}, at most 2 short sentences, simple enough for level ${S.level}, ending with a question when natural; "correction": the learner's last sentence rewritten correctly in ${LNAME[T]} (empty string if it was already correct); "tip": one short, friendly tip in ${LNAME[N]} explaining the main mistake or a useful phrase (empty string if none)}.`}
+function pWrite(text){return `You are a supportive ${LNAME[T]} writing tutor for an adult learner at CEFR level ${S.level} whose native language is ${LNAME[N]}. ${SAFE}
+Learner's text:
+"""${text}"""
+Respond ONLY with JSON: {"corrected": the text with only the necessary corrections in ${LNAME[T]}; "natural": a more natural version a native speaker would say, in ${LNAME[T]}; "score": integer 1-5 for accuracy; "praise": one short encouraging sentence in ${LNAME[N]} about something done well; "errors": up to 5 items {"original": the wrong fragment, "fix": the corrected fragment, "why": a short explanation in ${LNAME[N]}}}.`}
+function pLesson(topic){return `Create a short ${LNAME[T]} vocabulary lesson for an adult learner at CEFR level ${S.level} whose native language is ${LNAME[N]}. Topic: ${topic}. Make it useful for everyday life in the United States. ${SAFE}
+Respond ONLY with JSON: {"title": a short title in ${LNAME[T]}; "words": exactly 5 items {"word": the ${LNAME[T]} word or short phrase${T==='es'?' (include el/la for nouns)':''}, "meaning": its meaning in ${LNAME[N]}, "example": a simple example sentence in ${LNAME[T]}, "example_translation": the example in ${LNAME[N]}}; "quiz": exactly 3 multiple-choice items {"question": in ${LNAME[N]} or ${LNAME[T]}, "options": exactly 4 strings, "answer": index 0-3 of the correct option, "why": one-sentence explanation in ${LNAME[N]}} that test the 5 words}.`}
+function pExplain(text){return `An adult whose native language is ${LNAME[N]} received this text in ${LNAME[T]} and wants to understand it and learn from it. ${SAFE} Do not repeat any personal data from the text (replace names, numbers and addresses with [ ]).
+Text:
+"""${text}"""
+Respond ONLY with JSON: {"translation": a clear translation into ${LNAME[N]}; "summary": 1-2 sentences in ${LNAME[N]} explaining what the text asks or means; "phrases": up to 5 useful phrases from the text {"phrase": in ${LNAME[T]}, "meaning": in ${LNAME[N]}}; "reply": a short, polite reply the learner could send, written in ${LNAME[T]} at level ${S.level}}.`}
+
+// ============ App shell ============
+const app=$('#app');let tab='talk';
+function touchStreak(){const d=today();if(S.streak.last===d)return;const y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();S.streak.n=S.streak.last===yd?S.streak.n+1:1;S.streak.last=d;save()}
+function statusChips(){
+  const box=el('div',{class:'status',id:'aistatus'});
+  if(!AI.ready&&!window.__MOCK_AI){box.append(el('span',{class:'badge off'},'📦 '+I('Sin IA · funciona sin conexión','No AI · works offline')));return box}
+  const routeName={prefer_on_device:I('Híbrido','Hybrid'),only_on_device:I('Solo dispositivo','Device only'),only_in_cloud:I('Solo nube','Cloud only')}[S.route];
+  box.append(el('span',{class:'badge off'},'⚙️ '+routeName));
+  const ds=AI.deviceStatus;
+  box.append(window.__MOCK_AI?el('span',{class:'badge dev'},'🧪 demo'):
+    !AI.ready?el('span',{class:'badge off'},'📦 '+I('Modo sin conexión','Offline mode')):
+    ds==='available'?el('span',{class:'badge dev'},'🔒 '+I('Gemini Nano listo','Gemini Nano ready')):
+    AI.downloading||ds==='downloading'?el('span',{class:'badge off'},'⬇️ '+I('Descargando modelo local','Downloading local model')+(AI.progress!=null?' '+AI.progress+'%':'')):
+    ds==='downloadable'?el('span',{class:'badge off'},'⬇️ '+I('Modelo local disponible para descargar','Local model can be downloaded')):
+    el('span',{class:'badge cloud'},'☁️ '+I('Sin modelo local: se usa la nube','No local model: using cloud')));
+  return box}
+function renderStatus(){const b=$('#aistatus');if(b)b.replaceWith(statusChips())}
+function shell(content){
+  app.innerHTML='';
+  app.append(el('header',null,el('div',{class:'logo'},'Puente',el('small',null,S.goal==='es'?'Learning Spanish · '+S.level:'Aprendiendo inglés · '+S.level)),statusChips()));
+  const main=el('main');main.append(content);app.append(main);
+  const tabs=[['talk','💬',I('Conversar','Talk')],['write','✍️',I('Escribir','Write')],['lesson','📚',I('Lección','Lesson')],['explain','📄',I('Explicar','Explain')],['me','📈',I('Progreso','Progress')]];
+  app.append(el('nav',null,el('div',{class:'in'},tabs.map(([k,e,l])=>el('button',{class:tab===k?'on':'','data-tab':k,onclick:()=>{tab=k;prepareDevice();route()}},el('b',null,e),l)))));
+}
+function route(){({talk:viewTalk,write:viewWrite,lesson:viewLesson,explain:viewExplain,me:viewMe})[tab]()}
+
+// ============ Onboarding ============
+function onboarding(){
+  app.innerHTML='';
+  const m=el('main',{style:'padding-top:30px'});
+  m.append(el('div',{class:'logo',style:'font-size:40px'},'Puente'),el('p',{class:'sub'},'Spanish & English practice for adults · Práctica de inglés y español para adultos'));
+  let goal=S.goal,level=S.level;
+  const gWrap=el('div',{class:'grid'});
+  const gTile=(g,e,t,d)=>el('button',{class:'tile'+(goal===g?' sel':''),'data-goal':g,onclick:ev=>{goal=g;[...gWrap.children].forEach(c=>c.classList.toggle('sel',c.dataset.goal===g))}},el('div',{class:'e'},e),el('div',{class:'t'},t),el('div',{class:'d'},d));
+  gWrap.append(gTile('en','🇺🇸','Quiero aprender inglés','Instrucciones y explicaciones en español'),gTile('es','🌎','I want to learn Spanish','Instructions and explanations in English'));
+  const lWrap=el('div',{class:'chips'});
+  [['A1','A1 · Beginner / Principiante'],['A2','A2 · Elementary / Básico'],['B1','B1 · Intermediate / Intermedio']].forEach(([k,l])=>lWrap.append(el('button',{class:'chip'+(level===k?' sel':''),'data-level':k,onclick:()=>{level=k;[...lWrap.children].forEach(c=>c.classList.toggle('sel',c.dataset.level===k))}},l)));
+  m.append(el('div',{class:'card'},el('h3',null,'1 · Goal / Meta'),gWrap),el('div',{class:'card'},el('h3',null,'2 · Level / Nivel'),lWrap),
+    el('div',{class:'card'},el('h3',null,'🔒 Privacy / Privacidad'),el('p',{class:'sub'},'Puente uses hybrid AI: when your browser has Google’s on-device model (Gemini Nano in desktop Chrome), your practice is processed on your own device. Otherwise it uses the Gemini cloud through Firebase. No account, no ads, no personal data required. · Puente usa IA híbrida: si su navegador tiene el modelo local de Google, su práctica se procesa en su propio equipo; si no, usa la nube de Gemini. Sin cuentas, sin anuncios.')),
+    el('button',{class:'btn',id:'start',onclick:()=>{if(!goal){alertBox('Choose a goal · Elija una meta');return}S.goal=goal;S.level=level;save();setLang();prepareDevice();tab='talk';route()}},'Start · Empezar →'));
+  app.append(m);
+}
+function alertBox(t){const n=el('div',{class:'notice',style:'position:fixed;top:12px;left:12px;right:12px;z-index:20'},t);document.body.append(n);setTimeout(()=>n.remove(),2200)}
+
+// ============ Talk ============
+let talk=null;
+function viewTalk(){
+  if(talk)return viewChat();
+  const c=el('div');
+  c.append(el('h1',null,I('Conversar','Talk')),el('p',{class:'sub'},AI.ready?I('Elija una situación de la vida real. La IA hace el papel de la otra persona en inglés y le da consejos en español.','Pick a real-life situation. The AI plays the other person in Spanish and gives you tips in English.'):I('Elija una situación de la vida real y practique un diálogo guiado de 5 turnos.','Pick a real-life situation and practice a guided 5-turn dialogue.')));
+  const g=el('div',{class:'grid'});
+  SCEN.forEach(sc=>g.append(el('button',{class:'tile','data-scen':sc.id,onclick:()=>{prepareDevice();talk={sc,hist:[{me:false,t:T==='en'?sc.openEn:sc.openEs}],tips:[],step:null,answers:[]};touchStreak();save();viewChat();speak(AI.ready?talk.hist[0].t:L2(DIALOGS[sc.id][0][0]),T)}},
+    el('div',{class:'e'},sc.e),el('div',{class:'t'},N==='es'?sc.es:sc.en),el('div',{class:'d'},sc.private?'🔒 '+I('Tema personal: mejor en modo dispositivo','Personal topic: best in device mode'):''))));
+  c.append(g);shell(c);
+}
+function viewChat(){
+  if(!AI.ready)return viewGuided();
+  const sc=talk.sc;const c=el('div');
+  c.append(el('div',{class:'row',style:'justify-content:space-between'},el('h2',null,sc.e+' '+(N==='es'?sc.es:sc.en)),el('button',{class:'btn small ghost',onclick:()=>{talk=null;viewTalk()}},I('Terminar','End'))));
+  if(sc.private)c.append(el('p',{class:'sub'},'🔒 '+I('Practique con datos inventados. Nunca escriba datos reales (números de cuenta, seguro, dirección).','Practice with made-up details. Never type real data (account numbers, SSN, address).')));
+  const chat=el('div',{class:'chat',id:'chat'});
+  talk.hist.forEach(h=>{chat.append(el('div',{class:'msg '+(h.me?'me':'ai')},h.t,!h.me?el('div',{class:'meta'},sayBtn(h.t,T),h.r?srcBadge(h.r):null):null));if(h.tip)chat.append(h.tip)});
+  c.append(chat);
+  const input=el('input',{id:'say',placeholder:I('Escriba o hable en inglés…','Type or speak in Spanish…'),autocomplete:'off'});
+  const send=el('button',{class:'btn',id:'send'},I('Enviar','Send'));
+  const mic=el('button',{class:'icon',title:I('Hablar','Speak'),'aria-label':'mic'},'🎤');
+  if(!SR)mic.classList.add('hide');
+  let rec=null;
+  mic.onclick=()=>{if(rec){try{rec.stop()}catch(e){}return}mic.classList.add('rec');rec=listen(T,t=>{input.value=t},err=>{mic.classList.remove('rec');rec=null;if(err&&err!=='no-speech'&&err!=='aborted')alertBox(I('Micrófono no disponible','Microphone not available'))})};
+  const doSend=async()=>{
+    const msg=input.value.trim();if(!msg)return;input.value='';prepareDevice();
+    talk.hist.push({me:true,t:msg});chat.append(el('div',{class:'msg me'},msg));
+    const wait=el('div',{class:'msg ai'},el('span',{class:'spinner'}));chat.append(wait);wait.scrollIntoView({block:'end'});send.disabled=true;
+    try{const r=await ask('talk',pTalk(sc,talk.hist.slice(0,-1).slice(-8),msg),SCH.talk,sc.private&&S.route==='prefer_on_device'&&AI.deviceStatus==='available'?'only_on_device':null);
+      const d=r.data;wait.remove();
+      const h={me:false,t:d.reply||'…',r};
+      if(d.correction||d.tip){h.tip=el('div',{class:'tip'},d.correction&&d.correction.trim().toLowerCase()!==msg.toLowerCase()?el('div',null,el('b',null,'✔ '+I('Mejor así: ','Better: ')),d.correction,' ',sayBtn(d.correction,T)):null,d.tip?el('div',{style:'margin-top:4px'},'💡 '+d.tip):null)}
+      talk.hist.push(h);
+      chat.append(el('div',{class:'msg ai'},h.t,el('div',{class:'meta'},sayBtn(h.t,T),srcBadge(r))));if(h.tip)chat.append(h.tip);
+      speak(h.t,T);
+    }catch(e){wait.replaceWith(aiErrorBox(e));talk.hist.pop()}
+    send.disabled=false;chat.lastChild&&chat.lastChild.scrollIntoView({block:'end'});
+  };
+  send.onclick=doSend;input.onkeydown=e=>{if(e.key==='Enter')doSend()};
+  c.append(el('div',{class:'compose'},mic,input,send));
+  shell(c);
+}
+
+
+function viewGuided(){
+  const sc=talk.sc;const d=DIALOGS[sc.id];if(talk.step==null)talk.step=0;
+  const c=el('div');
+  c.append(el('div',{class:'row',style:'justify-content:space-between'},el('h2',null,sc.e+' '+(N==='es'?sc.es:sc.en)),el('button',{class:'btn small ghost',onclick:()=>{talk=null;viewTalk()}},I('Terminar','End'))));
+  c.append(el('p',{class:'sub'},'📦 '+I('Diálogo guiado (sin IA). Escuche, luego responda en inglés escribiendo o con el micrófono.','Guided dialogue (no AI). Listen, then answer in Spanish by typing or with the microphone.')));
+  const chat=el('div',{class:'chat',id:'chat'});
+  for(let i=0;i<=Math.min(talk.step,d.length-1);i++){const [o,l]=d[i];
+    chat.append(el('div',{class:'msg ai'},L2(o),el('div',{class:'meta'},sayBtn(L2(o),T),el('span',{class:'sub',style:'font-size:13px'},N2(o)))));
+    if(i<talk.step)chat.append(el('div',{class:'msg me'},talk.answers[i]||L2(l)));}
+  c.append(chat);
+  if(talk.step>=d.length){c.append(el('div',{class:'good'},'🎉 '+I('¡Terminó el diálogo! Puede repetirlo o elegir otra situación.','Dialogue complete! You can repeat it or choose another situation.')),el('div',{class:'row',style:'margin-top:10px'},el('button',{class:'btn',onclick:()=>{talk.step=0;talk.answers=[];viewGuided()}},I('Repetir','Repeat')),el('button',{class:'btn ghost',onclick:()=>{talk=null;viewTalk()}},I('Otra situación','Another situation'))));return shell(c)}
+  const [o,l]=d[talk.step];talk.answers=talk.answers||[];
+  const task=el('div',{class:'tip'},el('b',null,I('Su turno — diga: ','Your turn — say: ')),'“'+N2(l)+'”');
+  const fb=el('div');
+  const input=el('input',{id:'say',placeholder:I('Responda en inglés…','Answer in Spanish…'),autocomplete:'off'});
+  const send=el('button',{class:'btn',id:'send'},I('Revisar','Check'));
+  const mic=el('button',{class:'icon','aria-label':'mic'},'🎤');if(!SR)mic.classList.add('hide');
+  let rec=null;mic.onclick=()=>{if(rec){try{rec.stop()}catch(e){}return}mic.classList.add('rec');rec=listen(T,t=>{input.value=t},()=>{mic.classList.remove('rec');rec=null})};
+  let tries=0;
+  const check=()=>{const a=input.value.trim();if(!a)return;tries++;const sim=similarity(a,L2(l));fb.innerHTML='';
+    if(sim>=0.7){fb.append(el('div',{class:'good'},'✅ '+I('¡Muy bien!','Great!')+' ',el('b',null,L2(l)),' ',sayBtn(L2(l),T)));talk.answers[talk.step]=a;
+      setTimeout(()=>{talk.step++;S.stats.talk++;save();viewGuided();const n=d[talk.step];if(n)speak(L2(n[0]),T)},1400)}
+    else{fb.append(el('div',{class:'err'},I('Casi. Respuesta modelo: ','Almost. Model answer: '),el('b',null,L2(l)),' ',sayBtn(L2(l),T)),
+      el('button',{class:'btn small ghost',style:'margin-top:6px',onclick:()=>{talk.answers[talk.step]=a;talk.step++;save();viewGuided();const n=d[talk.step];if(n)speak(L2(n[0]),T)}},I('Siguiente →','Next →')))}};
+  send.onclick=check;input.onkeydown=e=>{if(e.key==='Enter')check()};
+  c.append(task,fb,el('div',{class:'compose'},mic,input,send));
+  shell(c);
+}
+
+// ============ Write ============
+function viewWrite(){
+  if(!AI.ready)return viewWriteOffline();
+  const c=el('div');
+  c.append(el('h1',null,I('Escribir','Write')),el('p',{class:'sub'},I('Escriba algo en inglés: un mensaje, un correo, lo que hizo hoy. La IA lo corrige y le explica en español.','Write something in Spanish: a text, an email, what you did today. The AI corrects it and explains in English.')));
+  const ideas=T==='en'?['Write a text to your boss: you are sick today.','Describe your family.','What did you do last weekend?','Write a note to your child’s teacher.']:['Escribe un mensaje a un amigo para invitarlo a cenar.','Describe tu casa.','¿Qué hiciste el fin de semana?','Escribe una nota a un vecino.'];
+  const ta=el('textarea',{id:'wtext',placeholder:ideas[0]});
+  const chips=el('div',{class:'chips'},ideas.map(t=>el('button',{class:'chip',onclick:()=>{ta.placeholder=t;ta.focus()}},t)));
+  const out=el('div');
+  const go=el('button',{class:'btn',id:'check'},I('Revisar mi texto','Check my writing'));
+  go.onclick=async()=>{const t=ta.value.trim();if(t.length<3)return alertBox(I('Escriba al menos una oración.','Write at least one sentence.'));prepareDevice();
+    out.innerHTML='';out.append(el('p',null,el('span',{class:'spinner'}),' '+I('Revisando…','Checking…')));go.disabled=true;
+    try{const r=await ask('write',pWrite(t),SCH.write);const d=r.data;touchStreak();S.stats.write++;save();out.innerHTML='';
+      const card=el('div',{class:'card'},el('div',{class:'row',style:'justify-content:space-between'},el('span',{class:'stars'},'★'.repeat(Math.max(1,Math.min(5,d.score|0)))+'☆'.repeat(5-Math.max(1,Math.min(5,d.score|0)))),srcBadge(r)),
+        d.praise?el('p',{class:'good'},'👏 '+d.praise):null,
+        el('h3',null,I('Corregido','Corrected')),el('p',null,d.corrected,' ',sayBtn(d.corrected,T)),
+        el('h3',null,I('Más natural','More natural')),el('p',null,d.natural,' ',sayBtn(d.natural,T)),
+        (d.errors||[]).length?el('h3',null,I('Errores','Mistakes')):null,(d.errors||[]).map(x=>el('div',{class:'err'},el('s',null,x.original),' → ',el('b',null,x.fix),el('div',{class:'sub'},x.why))));
+      out.append(card)}catch(e){out.innerHTML='';out.append(aiErrorBox(e))}go.disabled=false};
+  c.append(chips,el('div',{style:'margin-top:10px'},ta),el('div',{class:'row',style:'margin-top:10px'},go),out);shell(c);
+}
+
+
+let wIdx=0;
+function viewWriteOffline(){
+  const tasks=WTASKS[T];const [ins,model]=tasks[wIdx%tasks.length];const c=el('div');
+  c.append(el('h1',null,I('Escribir','Write')),el('p',{class:'sub'},'📦 '+I('Práctica sin IA: escriba en inglés y compare con la respuesta modelo.','Practice without AI: write in Spanish and compare with the model answer.')));
+  const ta=el('textarea',{id:'wtext',placeholder:I('Escriba aquí en inglés…','Write here in Spanish…')});const out=el('div');
+  const go=el('button',{class:'btn',id:'check'},I('Comparar','Compare'));
+  go.onclick=()=>{const t=ta.value.trim();if(t.length<3)return alertBox(I('Escriba al menos una oración.','Write at least one sentence.'));const sim=Math.round(similarity(t,model)*100);S.stats.write++;touchStreak();save();out.innerHTML='';
+    out.append(el('div',{class:'card'},el('h3',null,I('Respuesta modelo','Model answer')),el('p',null,el('b',null,model),' ',sayBtn(model,T)),el('p',{class:sim>=60?'good':'sub'},(sim>=60?'✅ ':'💡 ')+I('Coincidencia con el modelo: ','Match with the model: ')+sim+'% — '+I('hay muchas respuestas correctas; compare palabras y orden.','there are many correct answers; compare words and order.'))))};
+  const next=el('button',{class:'btn ghost',onclick:()=>{wIdx++;viewWriteOffline()}},I('Otro ejercicio →','Next exercise →'));
+  c.append(el('div',{class:'card'},el('h3',null,'✍️ '+(wIdx%tasks.length+1)+'/'+tasks.length),el('p',null,ins)),ta,el('div',{class:'row',style:'margin-top:10px'},go,next),out);shell(c);
+}
+
+// ============ Lesson ============
+let lessonState=null;
+function viewLesson(){
+  const c=el('div');
+  c.append(el('h1',null,I('Lección del día','Lesson of the day')),el('p',{class:'sub'},AI.ready?I('Elija un tema. La IA crea 5 palabras útiles con ejemplos y un mini examen.','Choose a topic. The AI creates 5 useful words with examples and a mini quiz.'):I('Elija un tema: 5 palabras útiles con ejemplos y un mini examen.','Choose a topic: 5 useful words with examples and a mini quiz.')));
+  c.append(el('div',{class:'chips'},TOPICS.map(([e,es,en])=>el('button',{class:'chip','data-topic':en,onclick:()=>makeLesson(en,N==='es'?es:en,e)},e+' '+(N==='es'?es:en)))));
+  const out=el('div',{id:'lessonout'});c.append(out);shell(c);
+  if(lessonState)drawLesson(lessonState.d,lessonState.r,lessonState.label);
+}
+async function makeLesson(topicEn,label,e){
+  if(!AI.ready){const d=offlineLesson(topicEn);lessonState={d,r:null,label:e+' '+label};S.stats.lesson++;touchStreak();save();return drawLesson(d,null,e+' '+label)}
+  prepareDevice();const out=$('#lessonout');out.innerHTML='';out.append(el('p',null,el('span',{class:'spinner'}),' '+I('Creando lección…','Creating lesson…')));
+  try{const r=await ask('lesson',pLesson(topicEn),SCH.lesson);lessonState={d:r.data,r,label:e+' '+label};S.stats.lesson++;touchStreak();save();drawLesson(r.data,r,e+' '+label)}
+  catch(err){out.innerHTML='';out.append(aiErrorBox(err));
+    const d=offlineLesson(topicEn);
+    out.append(el('p',{class:'sub'},I('Mientras tanto, aquí tiene una lección sin conexión:','Meanwhile, here is an offline lesson:')));lessonState={d,r:null,label:'📦 Offline'};drawLesson(d,null,'📦 Offline',true)}
+}
+function drawLesson(d,r,label,keep){
+  const out=$('#lessonout');if(!out)return;if(!keep)out.innerHTML='';
+  const card=el('div',{class:'card'},el('div',{class:'row',style:'justify-content:space-between'},el('h2',null,d.title),r?srcBadge(r):el('span',{class:'badge off'},'📦 offline')));
+  (d.words||[]).slice(0,5).forEach(w=>card.append(el('div',{class:'word'},el('div',null,el('b',null,w.word),' — ',w.meaning,el('div',{class:'sub'},w.example),el('div',{class:'sub',style:'font-style:italic'},w.example_translation)),
+    el('div',{class:'row'},sayBtn(w.word+'. '+w.example,T),el('button',{class:'btn small ghost',onclick:ev=>{if(!S.saved.find(x=>x.word===w.word)){S.saved.push({word:w.word,meaning:w.meaning,goal:S.goal});save()}ev.target.textContent='✓'}},'＋')))));
+  out.append(card);
+  const q=el('div',{class:'card'},el('h3',null,'📝 '+I('Mini examen','Mini quiz')));
+  let score=0,answered=0;
+  (d.quiz||[]).slice(0,3).forEach((it,qi)=>{const box=el('div',{style:'margin:10px 0'},el('b',null,(qi+1)+'. '+it.question));const why=el('div',{class:'sub'});
+    (it.options||[]).slice(0,4).forEach((o,oi)=>{const b=el('button',{class:'opt','data-correct':oi===it.answer?'1':'0'},o);b.onclick=()=>{if(box.dataset.done)return;box.dataset.done=1;answered++;if(oi===it.answer){score++;b.classList.add('ok')}else{b.classList.add('no');box.querySelectorAll('.opt')[it.answer]?.classList.add('ok')}why.textContent='💡 '+it.why;if(answered===(d.quiz||[]).slice(0,3).length)q.append(el('p',{class:'good'},I('Resultado: ','Score: ')+score+' / '+answered))};box.append(b)});
+    box.append(why);q.append(box)});
+  out.append(q);
+}
+
+// ============ Explain ============
+function viewExplain(){
+  if(!AI.ready){const c=el('div');c.append(el('h1',null,I('Explicar un texto','Explain a text')),el('div',{class:'notice'},'🔜 '+I('Esta función usa IA y estará disponible cuando se active. Mientras tanto, practique en Conversar, Escribir y Lección.','This feature uses AI and will be available once it is turned on. Meanwhile, practice in Talk, Write and Lesson.')));return shell(c)}
+  const c=el('div');
+  c.append(el('h1',null,I('Explicar un texto','Explain a text')),el('p',{class:'sub'},I('Pegue un texto en inglés que recibió (una nota de la escuela, un aviso, un mensaje). La IA lo traduce, lo explica y le sugiere una respuesta.','Paste a Spanish text you received (a note, a notice, a message). The AI translates it, explains it and suggests a reply.')));
+  c.append(el('div',{class:'notice'},'🔒 '+I('Para textos personales use el modo "Solo dispositivo" en Ajustes (Chrome de computadora): el texto no sale de su equipo. Borre datos como nombres o números antes de pegar.','For personal texts use "Device only" mode in Settings (desktop Chrome): the text never leaves your computer. Remove names or numbers before pasting.')));
+  const sample=T==='en'?'Dear families, our school will have early dismissal on Friday at 12:30 pm. Please make sure someone can pick up your child. Thank you!':'Estimados vecinos: el martes no habrá agua de 9 a 12 por reparaciones. Disculpen las molestias.';
+  const ta=el('textarea',{id:'etext',placeholder:sample});
+  const out=el('div');
+  const go=el('button',{class:'btn',id:'explainbtn'},I('Explicar','Explain'));
+  const ex=el('button',{class:'btn ghost',onclick:()=>{ta.value=sample}},I('Usar ejemplo','Use example'));
+  go.onclick=async()=>{const t=ta.value.trim();if(t.length<5)return alertBox(I('Pegue un texto.','Paste a text.'));prepareDevice();out.innerHTML='';out.append(el('p',null,el('span',{class:'spinner'}),' …'));go.disabled=true;
+    try{const r=await ask('explain',pExplain(t),SCH.explain);const d=r.data;S.stats.explain++;touchStreak();save();out.innerHTML='';
+      out.append(el('div',{class:'card'},el('div',{class:'row',style:'justify-content:flex-end'},srcBadge(r)),
+        el('h3',null,I('Traducción','Translation')),el('p',null,d.translation),
+        el('h3',null,I('¿Qué significa?','What does it mean?')),el('p',{class:'good'},d.summary),
+        (d.phrases||[]).length?el('h3',null,I('Frases útiles','Useful phrases')):null,(d.phrases||[]).map(p=>el('div',{class:'word'},el('div',null,el('b',null,p.phrase),' — ',p.meaning),sayBtn(p.phrase,T))),
+        el('h3',null,I('Respuesta sugerida','Suggested reply')),el('p',null,d.reply,' ',sayBtn(d.reply,T))))}catch(e){out.innerHTML='';out.append(aiErrorBox(e))}go.disabled=false};
+  c.append(ta,el('div',{class:'row',style:'margin-top:10px'},go,ex),out);shell(c);
+}
+
+// ============ Progress & settings ============
+function viewMe(){
+  const st=S.stats,tot=st.dev+st.cloud;const c=el('div');
+  c.append(el('h1',null,I('Progreso y ajustes','Progress & settings')));
+  c.append(el('div',{class:'card'},el('h3',null,'🔥 '+I('Racha: ','Streak: ')+S.streak.n+' '+I('días','days')),
+    el('table',null,el('tr',null,el('td',null,'💬 '+I('Conversaciones','Conversations')),el('td',null,String(st.talk))),el('tr',null,el('td',null,'✍️ '+I('Textos revisados','Texts checked')),el('td',null,String(st.write))),el('tr',null,el('td',null,'📚 '+I('Lecciones','Lessons')),el('td',null,String(st.lesson))),el('tr',null,el('td',null,'📄 '+I('Textos explicados','Texts explained')),el('td',null,String(st.explain))))));
+  if(AI.ready)c.append(el('div',{class:'card'},el('h3',null,'🧠 '+I('¿Dónde trabajó la IA?','Where did the AI run?')),
+    el('div',{class:'bar'},el('i',{style:'background:#16a34a;width:'+(tot?st.dev/tot*100:0)+'%'}),el('i',{style:'background:#3b82f6;width:'+(tot?st.cloud/tot*100:0)+'%'})),
+    el('p',{class:'sub'},'🔒 '+I('En este dispositivo: ','On this device: ')+st.dev+' · ☁️ '+I('Nube: ','Cloud: ')+st.cloud)));
+  if(S.saved.length){const w=el('div',{class:'card'},el('h3',null,'⭐ '+I('Mis palabras','My words')));S.saved.filter(x=>x.goal===S.goal).forEach(x=>w.append(el('div',{class:'word'},el('div',null,el('b',null,x.word),' — ',x.meaning),sayBtn(x.word,T))));c.append(w)}
+  const routeSel=el('div',null,[['prefer_on_device','⚡ '+I('Híbrido (recomendado): en el dispositivo si se puede; si no, en la nube','Hybrid (recommended): on-device when possible, cloud otherwise')],['only_on_device','🔒 '+I('Solo dispositivo: máxima privacidad (Chrome de computadora)','Device only: maximum privacy (desktop Chrome)')],['only_in_cloud','☁️ '+I('Solo nube: funciona en cualquier navegador','Cloud only: works in any browser')]].map(([k,l])=>el('label',{class:'opt'},el('input',{type:'radio',name:'route',value:k,checked:S.route===k,onchange:()=>{S.route=k;save();renderStatus()}}),' '+l)));
+  const rate=el('input',{type:'range',min:'0.6',max:'1.2',step:'0.05',value:String(S.rate),oninput:e=>{S.rate=+e.target.value;save()}});
+  c.append(el('div',{class:'card'},AI.ready?el('h3',null,'⚙️ '+I('Modo de IA','AI mode')):null,AI.ready?routeSel:null,
+    AI.ready?el('div',{class:'row',style:'margin-top:8px'},el('button',{class:'btn small ghost',onclick:()=>{prepareDevice();checkDevice().then(renderStatus)}},'⬇️ '+I('Preparar modelo local','Prepare local model'))):null,
+    el('h3',{style:'margin-top:'+(AI.ready?'14px':'0')},'🔊 '+I('Velocidad de voz','Voice speed')),rate,
+    el('h3',{style:'margin-top:14px'},I('Nivel','Level')),el('div',{class:'chips'},['A1','A2','B1'].map(l=>el('button',{class:'chip'+(S.level===l?' sel':''),onclick:()=>{S.level=l;save();viewMe()}},l))),
+    el('div',{class:'row',style:'margin-top:14px'},el('button',{class:'btn small ghost',onclick:()=>{S.goal=null;save();talk=null;lessonState=null;onboarding()}},'🔁 '+I('Cambiar idioma','Change language')))));
+  c.append(el('div',{class:'card'},el('h3',null,'🔒 '+I('Privacidad','Privacy')),el('ul',{class:'sub'},
+    el('li',null,I('Sin cuentas, sin anuncios. Su progreso se guarda solo en este navegador.','No accounts, no ads. Your progress is stored only in this browser.')),
+    el('li',null,I('Con Gemini Nano (Chrome de computadora) la IA corre en su equipo y el texto no sale de él. En otros casos se envía a Gemini en la nube mediante Firebase.','With Gemini Nano (desktop Chrome) the AI runs on your computer and the text never leaves it. Otherwise it is sent to Gemini in the cloud through Firebase.')),
+    el('li',null,I('El micrófono usa el reconocimiento de voz del navegador (Google/Apple).','The microphone uses the browser’s speech recognition (Google/Apple).')),
+    el('li',null,I('No escriba datos personales reales. Puente es práctica de idiomas, no asesoría médica, legal ni financiera.','Do not type real personal data. Puente is language practice, not medical, legal or financial advice.')))));
+  shell(c);
+}
+
+// ============ Start ============
+initAI();
+checkDevice().then(renderStatus);
+window.__puente={get S(){return S},ask,parseJSON,SCH,pTalk,pWrite,pLesson,pExplain};
+if(!S.goal)onboarding();else route();
+</script>
+</body>
+</html>
